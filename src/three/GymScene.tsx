@@ -2,8 +2,8 @@ import React, { useMemo, useRef, useState } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import Bodybuilder from './Bodybuilder';
-import type { GameState } from '../game/types';
-import { ZONES } from '../game/data';
+import type { GameState, AnimType } from '../game/types';
+import { ZONES, POSES } from '../game/data';
 
 export interface InputRef { x: number; y: number; yaw: number; }
 
@@ -88,6 +88,16 @@ function Environment({ quality }: { quality: string }) {
   const shadows = quality !== 'baja';
   return (
     <group>
+      {/* Paneles de luz del techo */}
+      {[-14, -7, 0, 7, 14].map((x) => [-12, 0, 12].map((z) => (
+        <mesh key={x + '-' + z} position={[x, 4.6, z]}>
+          <boxGeometry args={[3.2, 0.08, 1.4]} />
+          <meshStandardMaterial color="#f4f6ff" emissive="#dfe8ff" emissiveIntensity={1.6} />
+        </mesh>
+      )))}
+      <CeilingFan position={[-8, 4.3, 0]} />
+      <CeilingFan position={[8, 4.3, 0]} />
+      <CeilingFan position={[0, 4.3, -8]} />
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, -3]} receiveShadow>
         <planeGeometry args={[42, 44]} />
         <meshStandardMaterial color="#2c2c3a" roughness={0.8} />
@@ -160,6 +170,150 @@ interface SceneProps {
   onZone: (zoneId: string | null) => void;
 }
 
+
+// ---------- Mundo vivo: NPCs con rutinas propias ----------
+const STATIONS: { pos: [number, number]; anim: AnimType; face: number }[] = [
+  { pos: [-12, 6.6], anim: 'press', face: Math.PI },
+  { pos: [-9.4, 4], anim: 'fly', face: -Math.PI / 2 },
+  { pos: [12, 6.6], anim: 'row', face: Math.PI },
+  { pos: [9.4, 4], anim: 'pull', face: Math.PI / 2 },
+  { pos: [-12, -5.4], anim: 'squat', face: 0 },
+  { pos: [12, -5.4], anim: 'deadlift', face: 0 },
+  { pos: [-6, 8.4], anim: 'curl', face: Math.PI },
+  { pos: [6, 8.4], anim: 'raise', face: Math.PI },
+  { pos: [-6, -1.4], anim: 'extension', face: 0 },
+  { pos: [6, -1.4], anim: 'crunch', face: 0 },
+];
+const WAYPOINTS: [number, number][] = [[0, 8], [-8, 0], [8, 0], [0, -6], [-16, 12], [15, 9], [-16, -11], [0, 14], [-4, -11], [4, -11], [-15, 2], [15, -2]];
+const POSE_SPOT: [number, number] = [15, 9];
+const rand = (a: number, b: number) => a + Math.random() * (b - a);
+const pick = <T,>(arr: T[]): T => arr[Math.floor(Math.random() * arr.length)];
+
+function makeNameTexture(name: string) {
+  const c = document.createElement('canvas'); c.width = 256; c.height = 64;
+  const g = c.getContext('2d')!;
+  g.font = 'bold 34px system-ui, sans-serif'; g.textAlign = 'center';
+  g.lineWidth = 8; g.strokeStyle = 'rgba(0,0,0,0.85)'; g.strokeText(name, 128, 42);
+  g.fillStyle = '#ffffff'; g.fillText(name, 128, 42);
+  return new THREE.CanvasTexture(c);
+}
+
+type NpcKind = 'trainer' | 'wander' | 'runner' | 'poser';
+function NpcAgent({ state, kind, start }: { state: GameState; kind: NpcKind; start: [number, number] }) {
+  const group = useRef<THREE.Group>(null!);
+  const speedRef = useRef(0);
+  const pos = useRef(new THREE.Vector3(start[0], kind === 'runner' ? 0.18 : 0, start[1]));
+  const target = useRef(new THREE.Vector3(start[0], 0, start[1]));
+  const facing = useRef(kind === 'runner' ? Math.PI : rand(0, Math.PI * 2));
+  const faceTarget = useRef(facing.current);
+  const phase = useRef<'walk' | 'act'>('act');
+  const timer = useRef(rand(1, 4));
+  const stuck = useRef(0);
+  const lastPos = useRef(pos.current.clone());
+  const stationIdx = useRef(-1);
+  const [mode, setMode] = useState<'idle' | 'walk' | 'exercise' | 'pose'>('idle');
+  const [anim, setAnim] = useState<AnimType>('press');
+  const [pose, setPose] = useState(POSES[0].joints);
+  const nameTex = useMemo(() => makeNameTexture(state.profile.name), [state.profile.name]);
+
+  const goTo = (x: number, z: number) => { target.current.set(x, 0, z); phase.current = 'walk'; setMode('walk'); stuck.current = 0; };
+  const startAct = () => {
+    phase.current = 'act';
+    if (kind === 'trainer') {
+      const st = STATIONS[stationIdx.current];
+      setAnim(st.anim); setMode('exercise'); faceTarget.current = st.face; timer.current = rand(7, 12);
+    } else if (kind === 'poser') {
+      setPose(pick(POSES).joints); setMode('pose'); faceTarget.current = Math.PI; timer.current = rand(3.5, 5);
+    } else {
+      if (Math.random() < 0.45) { setPose(pick(POSES).joints); setMode('pose'); timer.current = rand(3, 5); }
+      else { setMode('idle'); timer.current = rand(3, 6); }
+      faceTarget.current = rand(0, Math.PI * 2);
+    }
+  };
+  const nextMove = () => {
+    if (kind === 'trainer') {
+      let i = Math.floor(Math.random() * STATIONS.length);
+      if (i === stationIdx.current) i = (i + 1) % STATIONS.length;
+      stationIdx.current = i;
+      goTo(STATIONS[i].pos[0], STATIONS[i].pos[1]);
+    } else if (kind === 'poser') {
+      const atSpot = Math.hypot(pos.current.x - POSE_SPOT[0], pos.current.z - POSE_SPOT[1]) < 1;
+      if (atSpot && Math.random() < 0.4) goTo(2, 13); else if (!atSpot) goTo(POSE_SPOT[0], POSE_SPOT[1]); else startAct();
+    } else {
+      const w = pick(WAYPOINTS); goTo(w[0] + rand(-1, 1), w[1] + rand(-1, 1));
+    }
+  };
+
+  useFrame((_, delta) => {
+    const dt = Math.min(delta, 0.05);
+    if (kind === 'runner') {
+      speedRef.current = 1.5;
+      if (mode !== 'walk') setMode('walk');
+    } else if (phase.current === 'walk') {
+      const dx = target.current.x - pos.current.x, dz = target.current.z - pos.current.z;
+      const dist = Math.hypot(dx, dz);
+      if (dist < 0.3) { startAct(); }
+      else {
+        const sp = 1.7;
+        pos.current.x += (dx / dist) * sp * dt;
+        pos.current.z += (dz / dist) * sp * dt;
+        pos.current.x = THREE.MathUtils.clamp(pos.current.x, -19, 19);
+        pos.current.z = THREE.MathUtils.clamp(pos.current.z, -18.5, 16.5);
+        OBSTACLES.forEach((o) => {
+          const ox = pos.current.x - o.x, oz = pos.current.z - o.z;
+          const d = Math.hypot(ox, oz);
+          if (d < o.r && d > 0.001) { pos.current.x = o.x + (ox / d) * o.r; pos.current.z = o.z + (oz / d) * o.r; }
+        });
+        faceTarget.current = Math.atan2(dx, dz);
+        speedRef.current = 1;
+        if (pos.current.distanceTo(lastPos.current) < 0.002) { stuck.current += dt; if (stuck.current > 1.6) nextMove(); }
+        else stuck.current = 0;
+        lastPos.current.copy(pos.current);
+      }
+    } else {
+      speedRef.current = 0;
+      timer.current -= dt;
+      if (timer.current <= 0) nextMove();
+    }
+    let diff = faceTarget.current - facing.current;
+    while (diff > Math.PI) diff -= Math.PI * 2;
+    while (diff < -Math.PI) diff += Math.PI * 2;
+    facing.current += diff * 0.12;
+    if (group.current) {
+      group.current.position.copy(pos.current);
+      group.current.rotation.y = facing.current;
+    }
+  });
+
+  return (
+    <group ref={group}>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.02, 0]}><circleGeometry args={[0.42, 20]} /><meshBasicMaterial color="#000000" transparent opacity={0.4} /></mesh>
+      <Bodybuilder state={state} mode={mode} anim={anim} poseJoints={pose} walkSpeed={speedRef} simple />
+      <sprite position={[0, 2.3, 0]} scale={[1.15, 0.29, 1]}>
+        <spriteMaterial map={nameTex} transparent depthWrite={false} />
+      </sprite>
+    </group>
+  );
+}
+
+function CeilingFan({ position }: { position: [number, number, number] }) {
+  const blades = useRef<THREE.Group>(null!);
+  useFrame((_, dt) => { if (blades.current) blades.current.rotation.y += dt * 7; });
+  return (
+    <group position={position}>
+      <mesh position={[0, 0.25, 0]}><cylinderGeometry args={[0.05, 0.05, 0.5, 8]} /><meshStandardMaterial color="#3a3a44" metalness={0.8} /></mesh>
+      <group ref={blades}>
+        {[0, 1, 2].map((i) => (
+          <mesh key={i} position={[Math.cos(i * 2.09) * 0.75, 0, Math.sin(i * 2.09) * 0.75]} rotation={[0, -i * 2.09, 0.12]}>
+            <boxGeometry args={[1.3, 0.03, 0.26]} /><meshStandardMaterial color="#2c2c36" metalness={0.6} roughness={0.4} />
+          </mesh>
+        ))}
+        <mesh><sphereGeometry args={[0.14, 10, 8]} /><meshStandardMaterial color="#d4af37" metalness={0.8} roughness={0.3} /></mesh>
+      </group>
+    </group>
+  );
+}
+
 export default function GymScene({ state, input, cameraMode, onZone }: SceneProps) {
   const player = useRef<THREE.Group>(null!);
   const pos = useRef(new THREE.Vector3(0, 0, 12));
@@ -177,10 +331,12 @@ export default function GymScene({ state, input, cameraMode, onZone }: SceneProp
       return s;
     };
     return [
-      { s: mk('Marcos', '#c98d64', '#15151c', 55, 0, '#222'), pos: [-9, 0, 7] as const, rot: 2.4 },
-      { s: mk('Santi', '#e8b08a', '#1e5c3a', 48, 1, '#3a2410'), pos: [9, 0, 7] as const, rot: -2.2 },
-      { s: mk('Elena', '#f0c8a0', '#5c1e3a', 40, 3, '#6b3410'), pos: [14, 0, 10] as const, rot: Math.PI },
-      { s: mk('Iker', '#d89a6a', '#2b2b6b', 62, 2, '#111'), pos: [-9, 0, -5] as const, rot: 1.2 },
+      { s: mk('Marcos', '#c98d64', '#15151c', 58, 0, '#222'), kind: 'trainer' as NpcKind, start: [-12, 6.6] as [number, number] },
+      { s: mk('Santi', '#e8b08a', '#1e5c3a', 50, 1, '#3a2410'), kind: 'trainer' as NpcKind, start: [-12, -5.4] as [number, number] },
+      { s: mk('Elena', '#f0c8a0', '#5c1e3a', 42, 3, '#6b3410'), kind: 'poser' as NpcKind, start: [15, 9] as [number, number] },
+      { s: mk('Iker', '#d89a6a', '#2b2b6b', 64, 2, '#111'), kind: 'wander' as NpcKind, start: [-8, 0] as [number, number] },
+      { s: mk('Lucía', '#f0c8a0', '#c8102e', 38, 3, '#2a1a08'), kind: 'runner' as NpcKind, start: [-2, -14.2] as [number, number] },
+      { s: mk('Nora', '#a06a42', '#d4af37', 45, 1, '#111'), kind: 'wander' as NpcKind, start: [8, 0] as [number, number] },
     ];
   }, [state.profile.name]);
 
@@ -241,9 +397,7 @@ export default function GymScene({ state, input, cameraMode, onZone }: SceneProp
     <group>
       <Environment quality={state.settings.quality} />
       {npcs.map((n, i) => (
-        <group key={i} position={[n.pos[0], n.pos[1], n.pos[2]]} rotation={[0, n.rot, 0]}>
-          <Bodybuilder state={n.s} mode="idle" simple />
-        </group>
+        <NpcAgent key={i} state={n.s} kind={n.kind} start={n.start} />
       ))}
       <group ref={player}>
         <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.02, 0]}><circleGeometry args={[0.42, 20]} /><meshBasicMaterial color="#000000" transparent opacity={0.45} /></mesh>

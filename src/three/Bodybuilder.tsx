@@ -87,6 +87,7 @@ export default function Bodybuilder({ state, mode, anim = 'press', poseJoints, w
       }
     }
     set(torso.current, tx, ty, 0);
+    if (head.current) head.current.rotation.x = lying ? -0.38 : 0;
     const kk = lying ? 1 : 0.18;
     set(armL.current, ...aL, kk); set(armR.current, ...aR, kk);
     set(foreL.current, ...fL, kk); set(foreR.current, ...fR, kk);
@@ -152,7 +153,7 @@ export default function Bodybuilder({ state, mode, anim = 'press', poseJoints, w
                 <meshStandardMaterial {...skinMat} />
               </mesh>
               {/* Zapatilla */}
-              <group position={[0, -0.44, 0.03]}>
+              <group position={[0, -0.44, 0.03]} rotation={[0, 0, lying ? -sgn * 0.65 : 0]}>
                 <mesh>
                   <boxGeometry args={[0.14, 0.09, 0.34]} />
                   <meshStandardMaterial color="#f2f2f8" roughness={0.45} />

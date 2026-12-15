@@ -23,13 +23,13 @@ export default function Creator({ profile, onChange }: { profile: Profile; onCha
   return (
     <div>
       <div className="anim-preview tall">
-        <Canvas camera={{ position: [1.9, 0.25, 3.6], fov: 40 }} dpr={[1, 1.5]}>
+        <Canvas camera={{ position: [0.7, 0.35, 5.4], fov: 36, near: 0.1, far: 80 }} dpr={[1, 1.5]} onCreated={({ camera }) => camera.lookAt(0, 0, 0)}>
           <color attach="background" args={['#0b0b10']} />
           <ambientLight intensity={0.85} />
           <directionalLight position={[3, 5, 4]} intensity={1.5} />
           <pointLight position={[-3, 2, 2]} intensity={10} color="#c8102e" />
-          <group position={[0, -0.95, 0]}><Bodybuilder state={previewState} mode="pose" poseJoints={POSES[0].joints} /></group>
-          <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.95, 0]}><circleGeometry args={[1.7, 24]} /><meshStandardMaterial color="#15151d" /></mesh>
+          <group position={[0, -1.02, 0]}><Bodybuilder state={previewState} mode="pose" poseJoints={POSES[0].joints} /></group>
+          <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -1.02, 0]}><circleGeometry args={[1.7, 24]} /><meshStandardMaterial color="#15151d" /></mesh>
         </Canvas>
       </div>
       <label className="field">Nombre del culturista

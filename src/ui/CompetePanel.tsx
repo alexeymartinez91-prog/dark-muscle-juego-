@@ -101,13 +101,13 @@ export default function CompetePanel() {
       {active && !result && (
         <Modal title={`${active.name} — Presentación`} onClose={() => {}}>
           <div className="anim-preview tall">
-            <Canvas camera={{ position: [1.9, 0.25, 3.6], fov: 40 }} dpr={[1, 1.5]}>
+            <Canvas camera={{ position: [0.7, 0.35, 5.4], fov: 36, near: 0.1, far: 80 }} dpr={[1, 1.5]} onCreated={({ camera }) => camera.lookAt(0, 0, 0)}>
               <color attach="background" args={['#0b0b10']} />
               <ambientLight intensity={0.7} />
               <spotLight position={[0, 5, 3]} angle={0.5} intensity={120} color="#ffe9a8" />
               <pointLight position={[-3, 2, 2]} intensity={12} color="#c8102e" />
-              <group position={[0, -0.95, 0]}><Bodybuilder state={state} mode="pose" poseJoints={currentPose.joints} /></group>
-              <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.95, 0]}><circleGeometry args={[1.8, 24]} /><meshStandardMaterial color="#1a1a22" /></mesh>
+              <group position={[0, -1.02, 0]}><Bodybuilder state={state} mode="pose" poseJoints={currentPose.joints} /></group>
+              <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -1.02, 0]}><circleGeometry args={[1.8, 24]} /><meshStandardMaterial color="#1a1a22" /></mesh>
             </Canvas>
           </div>
           <h4>Pose obligatoria {poseIdx + 1}/{MANDATORY.length}: {currentPose.name}</h4>

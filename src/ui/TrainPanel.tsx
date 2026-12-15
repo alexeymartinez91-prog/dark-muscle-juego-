@@ -162,12 +162,12 @@ export default function TrainPanel({ zoneFilter }: { zoneFilter?: string }) {
       {selected && phase !== 'done' && (
         <Modal title={selected.name} onClose={() => setSelected(null)}>
           <div className="anim-preview">
-            <Canvas camera={{ position: [1.9, 0.25, 3.6], fov: 40 }} dpr={[1, 1.5]}>
+            <Canvas camera={{ position: [0.7, 0.35, 5.4], fov: 36, near: 0.1, far: 80 }} dpr={[1, 1.5]} onCreated={({ camera }) => camera.lookAt(0, 0, 0)}>
               <color attach="background" args={['#0b0b10']} />
               <ambientLight intensity={0.8} />
               <directionalLight position={[3, 5, 4]} intensity={1.4} />
               <pointLight position={[-3, 2, 2]} intensity={10} color="#c8102e" />
-              <group position={[0, -0.95, 0]}>
+              <group position={[0, -1.02, 0]}>
                 <Bodybuilder state={state} mode={phase === 'set' ? 'exercise' : 'idle'} anim={selected.anim} />
                 {/* Banco y barra de fondo para contextualizar el ejercicio */}
                 <mesh position={[0, 0.45, -0.55]}><boxGeometry args={[0.4, 0.1, 1.5]} /><meshStandardMaterial color="#1c1c24" roughness={0.8} /></mesh>
@@ -176,7 +176,7 @@ export default function TrainPanel({ zoneFilter }: { zoneFilter?: string }) {
                   <mesh key={x} position={[x, 1.05, -0.55]} rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.28, 0.28, 0.09, 18]} /><meshStandardMaterial color="#c8102e" roughness={0.5} /></mesh>
                 ))}
               </group>
-              <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.95, 0]}><circleGeometry args={[1.6, 24]} /><meshStandardMaterial color="#15151d" /></mesh>
+              <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -1.02, 0]}><circleGeometry args={[1.6, 24]} /><meshStandardMaterial color="#15151d" /></mesh>
             </Canvas>
           </div>
           <p className="cue">«{selected.cue}»</p>

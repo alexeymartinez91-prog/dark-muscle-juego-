@@ -90,7 +90,7 @@ function Environment({ quality }: { quality: string }) {
     <group>
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, -3]} receiveShadow>
         <planeGeometry args={[42, 44]} />
-        <meshStandardMaterial color="#1b1b24" roughness={0.85} />
+        <meshStandardMaterial color="#2c2c3a" roughness={0.8} />
       </mesh>
       {/* Líneas rojas del suelo */}
       {[-12, 0, 12].map((x) => (
@@ -99,10 +99,10 @@ function Environment({ quality }: { quality: string }) {
         </mesh>
       ))}
       {/* Paredes */}
-      <mesh position={[0, 2.2, 17.5]}><boxGeometry args={[42, 4.4, 0.3]} /><meshStandardMaterial color="#262633" roughness={0.9} /></mesh>
-      <mesh position={[0, 2.2, -24]}><boxGeometry args={[42, 4.4, 0.3]} /><meshStandardMaterial color="#262633" roughness={0.9} /></mesh>
-      <mesh position={[-20.5, 2.2, -3]}><boxGeometry args={[0.3, 4.4, 42]} /><meshStandardMaterial color="#262633" roughness={0.9} /></mesh>
-      <mesh position={[20.5, 2.2, -3]}><boxGeometry args={[0.3, 4.4, 42]} /><meshStandardMaterial color="#262633" roughness={0.9} /></mesh>
+      <mesh position={[0, 2.2, 17.5]}><boxGeometry args={[42, 4.4, 0.3]} /><meshStandardMaterial color="#3d3d52" roughness={0.9} /></mesh>
+      <mesh position={[0, 2.2, -24]}><boxGeometry args={[42, 4.4, 0.3]} /><meshStandardMaterial color="#3d3d52" roughness={0.9} /></mesh>
+      <mesh position={[-20.5, 2.2, -3]}><boxGeometry args={[0.3, 4.4, 42]} /><meshStandardMaterial color="#3d3d52" roughness={0.9} /></mesh>
+      <mesh position={[20.5, 2.2, -3]}><boxGeometry args={[0.3, 4.4, 42]} /><meshStandardMaterial color="#3d3d52" roughness={0.9} /></mesh>
       {/* Panel dorado trasero */}
       <mesh position={[0, 3.1, 17.3]}><boxGeometry args={[14, 0.5, 0.05]} /><meshStandardMaterial color="#d4af37" emissive="#d4af37" emissiveIntensity={0.35} metalness={0.8} /></mesh>
       <mesh position={[0, 2.4, 17.3]}><boxGeometry args={[18, 0.18, 0.05]} /><meshStandardMaterial color="#c8102e" emissive="#c8102e" emissiveIntensity={0.6} /></mesh>
@@ -138,17 +138,17 @@ function Environment({ quality }: { quality: string }) {
       {/* Recepción */}
       <mesh position={[0, 0.55, 15.5]}><boxGeometry args={[4, 1.1, 1]} /><meshStandardMaterial color="#23232c" metalness={0.5} roughness={0.4} /></mesh>
 
-      <ambientLight intensity={0.95} />
-      <hemisphereLight args={["#9db4d8", "#2a1618", 0.55]} />
-      <directionalLight position={[10, 16, 8]} intensity={1.7} castShadow={shadows} shadow-mapSize={[1024, 1024]} />
+      <ambientLight intensity={1.35} />
+      <hemisphereLight args={["#b9cdea", "#33202a", 0.9]} />
+      <directionalLight position={[10, 16, 8]} intensity={2.3} castShadow={shadows} shadow-mapSize={[1024, 1024]} />
       <spotLight position={[0, 7, -17]} angle={0.6} penumbra={0.5} intensity={120} color="#ffe9a8" target-position={[0, 1, -21]} />
-      <pointLight position={[-12, 3.5, 4]} intensity={34} color="#ff5a6e" distance={16} />
-      <pointLight position={[12, 3.5, 4]} intensity={30} color="#ffd9a0" distance={16} />
-      <pointLight position={[-12, 3.5, -8]} intensity={34} color="#ff5a6e" distance={16} />
-      <pointLight position={[12, 3.5, -8]} intensity={30} color="#ffd9a0" distance={16} />
-      <pointLight position={[0, 3.5, -14]} intensity={26} color="#9fd8ff" distance={15} />
-      <pointLight position={[-16, 3, -14]} intensity={20} color="#ffb37a" distance={13} />
-      <pointLight position={[0, 3.5, 12]} intensity={26} color="#d4af37" distance={18} />
+      <pointLight position={[-12, 3.5, 4]} intensity={48} color="#ff5a6e" distance={22} />
+      <pointLight position={[12, 3.5, 4]} intensity={44} color="#ffd9a0" distance={22} />
+      <pointLight position={[-12, 3.5, -8]} intensity={48} color="#ff5a6e" distance={22} />
+      <pointLight position={[12, 3.5, -8]} intensity={44} color="#ffd9a0" distance={22} />
+      <pointLight position={[0, 3.5, -14]} intensity={38} color="#9fd8ff" distance={20} />
+      <pointLight position={[-16, 3, -14]} intensity={30} color="#ffb37a" distance={18} />
+      <pointLight position={[0, 3.5, 12]} intensity={38} color="#d4af37" distance={18} />
     </group>
   );
 }

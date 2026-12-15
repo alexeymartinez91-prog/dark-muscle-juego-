@@ -15,10 +15,10 @@ function PressBar() {
   const ref = React.useRef<THREE.Group>(null!);
   useFrame(({ clock }) => {
     const ph = (Math.sin(clock.getElapsedTime() * 2.4) + 1) / 2;
-    if (ref.current) ref.current.position.y = 0.52 + 0.33 * Math.sin(0.75 + ph * 1.0) + 0.27 * Math.sin(2.6 - ph * 1.2);
+    if (ref.current) ref.current.position.y = 0.64 + 0.33 * Math.sin(0.75 + ph * 1.0) + 0.27 * Math.sin(2.6 - ph * 1.2);
   });
   return (
-    <group ref={ref} position={[0, 1.16, -0.78]}>
+    <group ref={ref} position={[0, 1.16, -0.7]}>
       <mesh rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.03, 0.03, 2.0, 8]} /><meshStandardMaterial color="#c8c8d4" metalness={0.9} roughness={0.25} /></mesh>
       {[-0.85, 0.85].map((x) => (
         <mesh key={x} position={[x, 0, 0]} rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.28, 0.28, 0.09, 18]} /><meshStandardMaterial color="#c8102e" roughness={0.5} /></mesh>
@@ -187,7 +187,7 @@ export default function TrainPanel({ zoneFilter }: { zoneFilter?: string }) {
               <group position={[0, -1.02, 0]}>
                 {selected.anim === 'press' ? (
                   <group rotation={[0, Math.PI / 2 - 0.7, 0]} scale={[1.32, 1.32, 1.32]} position={[0, -0.02, 0]}>
-                    <group rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.62, 0.88]}>
+                    <group rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.62, 0.96]}>
                       <Bodybuilder state={state} mode="exercise" anim={selected.anim} lying />
                     </group>
                     <PressBar />
@@ -202,7 +202,7 @@ export default function TrainPanel({ zoneFilter }: { zoneFilter?: string }) {
                     <mesh position={[0, 0.2, 0.05]}><boxGeometry args={[0.36, 0.4, 0.08]} /><meshStandardMaterial color="#9a9aa8" metalness={0.7} roughness={0.4} /></mesh>
                     <mesh position={[0, 0.2, -1.15]}><boxGeometry args={[0.36, 0.4, 0.08]} /><meshStandardMaterial color="#9a9aa8" metalness={0.7} roughness={0.4} /></mesh>
                     {[-0.55, 0.55].map((x) => (
-                      <mesh key={x} position={[x, 0.75, -1.13]}><boxGeometry args={[0.09, 1.5, 0.09]} /><meshStandardMaterial color="#b8b8c8" metalness={0.85} roughness={0.3} /></mesh>
+                      <mesh key={x} position={[x, 0.75, -1.05]}><boxGeometry args={[0.09, 1.5, 0.09]} /><meshStandardMaterial color="#b8b8c8" metalness={0.85} roughness={0.3} /></mesh>
                     ))}
                   </group>
                 )}

@@ -88,7 +88,7 @@ export default function Bodybuilder({ state, mode, anim = 'press', poseJoints, w
       }
     }
     set(torso.current, tx, ty, 0);
-    if (head.current) { head.current.rotation.x = lying ? -0.5 : 0; head.current.rotation.y = lying ? 0.8 : 0; head.current.scale.setScalar(lying ? 1.12 : 1); }
+    if (head.current) { head.current.rotation.x = lying ? -0.5 : 0; head.current.rotation.y = lying ? 1.2 : 0; head.current.scale.setScalar(lying ? 1.12 : 1); }
     if (lying) {
       const q = new THREE.Quaternion();
       if (shoeL.current && shinL.current) { shinL.current.getWorldQuaternion(q); shoeL.current.quaternion.copy(q.invert()); }

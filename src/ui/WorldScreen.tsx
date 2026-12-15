@@ -79,7 +79,7 @@ export default function WorldScreen({ go }: { go: (s: Screen, zoneFilter?: strin
         onPointerUp={() => { dragRef.current = null; }}
         onPointerCancel={() => { dragRef.current = null; }}
       >
-        <Canvas shadows={state.settings.quality !== 'baja'} dpr={dpr as any} camera={{ fov: 58, near: 0.1, far: 120, position: [0, 2.6, 18] }} gl={{ antialias: state.settings.quality !== 'baja', powerPreference: 'high-performance' }}>
+        <Canvas shadows={state.settings.quality !== 'baja'} dpr={dpr as any} camera={{ fov: 58, near: 0.1, far: 120, position: [0, 2.6, 18] }} gl={{ antialias: state.settings.quality !== 'baja', powerPreference: 'high-performance', toneMappingExposure: 1.6 }}>
           <color attach="background" args={['#07070a']} />
           <fog attach="fog" args={['#07070a', 26, 60]} />
           <GymScene state={state} input={input} cameraMode={cameraMode} onZone={onZone} />

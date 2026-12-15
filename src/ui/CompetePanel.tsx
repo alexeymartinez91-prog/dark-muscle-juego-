@@ -101,7 +101,7 @@ export default function CompetePanel() {
       {active && !result && (
         <Modal title={`${active.name} — Presentación`} onClose={() => {}}>
           <div className="anim-preview tall">
-            <Canvas camera={{ position: [0.7, 0.35, 5.4], fov: 36, near: 0.1, far: 80 }} dpr={[1, 1.5]} onCreated={({ camera }) => camera.lookAt(0, 0, 0)}>
+            <Canvas camera={{ position: [0.6, 0.3, 4.3], fov: 38, near: 0.1, far: 80 }} dpr={[1, 1.5]} gl={{ toneMappingExposure: 1.35 }} onCreated={({ camera }) => camera.lookAt(0, 0, 0)}>
               <color attach="background" args={['#0b0b10']} />
               <ambientLight intensity={0.7} />
               <spotLight position={[0, 5, 3]} angle={0.5} intensity={120} color="#ffe9a8" />

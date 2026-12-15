@@ -34,7 +34,7 @@ export default function Bodybuilder({ state, mode, anim = 'press', poseJoints, w
   const belly = 1 + Math.max(0, (bf - 11)) * 0.016;
   const skin = tint || p.skin;
   // Definición: cuánto se marcan abdominales y separaciones según la grasa
-  const def = Math.max(0.12, Math.min(1, 1.25 - bf / 13));
+  const def = Math.max(0.3, Math.min(1, 1.3 - bf / 12.5));
 
   const set = (g: THREE.Group, x: number, y: number, z: number, k = 0.18) => {
     g.rotation.x += (x - g.rotation.x) * k;
@@ -184,7 +184,7 @@ export default function Bodybuilder({ state, mode, anim = 'press', poseJoints, w
         </mesh>
         {/* Tableta de abdominales (se marca con la definición) */}
         {[-1, 1].map((sx) => [0, 1, 2].map((row) => (
-          <mesh key={sx + '-' + row} position={[sx * 0.055 * absS, 0.24 - row * 0.085, 0.105 * belly]} scale={[1, 1, def]}>
+          <mesh key={sx + '-' + row} position={[sx * 0.055 * absS, 0.24 - row * 0.085, 0.115 * belly]} scale={[1, 1, 0.3 + def * 0.8]}>
             <sphereGeometry args={[0.042 * absS, 10, 8]} />
             <meshStandardMaterial {...skinMat} />
           </mesh>
@@ -196,7 +196,7 @@ export default function Bodybuilder({ state, mode, anim = 'press', poseJoints, w
         </mesh>
         {/* Pectorales */}
         {[-1, 1].map((sgn) => (
-          <mesh key={sgn} position={[sgn * chestW * 0.25, 0.44, 0.13 * chestS]} scale={[1.15, 0.85, 0.55]} castShadow={!simple}>
+          <mesh key={sgn} position={[sgn * chestW * 0.25, 0.44, 0.1 * chestS]} scale={[1.15, 0.85, 0.42]} castShadow={!simple}>
             <sphereGeometry args={[0.13 * chestS, seg, seg]} />
             <meshStandardMaterial {...skinMat} />
           </mesh>
@@ -217,7 +217,7 @@ export default function Bodybuilder({ state, mode, anim = 'press', poseJoints, w
         ))}
         {/* Camiseta de tirantes */}
         <mesh position={[0, 0.46, 0]}>
-          <boxGeometry args={[chestW + 0.03, 0.2, 0.29 * chestS]} />
+          <boxGeometry args={[chestW + 0.03, 0.2, 0.33 * chestS]} />
           <meshStandardMaterial color={p.topColor} roughness={0.8} />
         </mesh>
         {[-1, 1].map((sgn) => (

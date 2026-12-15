@@ -162,18 +162,28 @@ export default function TrainPanel({ zoneFilter }: { zoneFilter?: string }) {
       {selected && phase !== 'done' && (
         <Modal title={selected.name} onClose={() => setSelected(null)}>
           <div className="anim-preview">
-            <Canvas camera={{ position: [0.7, 0.35, 5.4], fov: 36, near: 0.1, far: 80 }} dpr={[1, 1.5]} onCreated={({ camera }) => camera.lookAt(0, 0, 0)}>
+            <Canvas camera={{ position: [0.6, 0.3, 4.3], fov: 38, near: 0.1, far: 80 }} dpr={[1, 1.5]} gl={{ toneMappingExposure: 1.35 }} onCreated={({ camera }) => camera.lookAt(0, 0, 0)}>
               <color attach="background" args={['#0b0b10']} />
               <ambientLight intensity={0.8} />
               <directionalLight position={[3, 5, 4]} intensity={1.4} />
               <pointLight position={[-3, 2, 2]} intensity={10} color="#c8102e" />
               <group position={[0, -1.02, 0]}>
-                <Bodybuilder state={state} mode={phase === 'set' ? 'exercise' : 'idle'} anim={selected.anim} />
-                {/* Banco y barra de fondo para contextualizar el ejercicio */}
-                <mesh position={[0, 0.45, -0.55]}><boxGeometry args={[0.4, 0.1, 1.5]} /><meshStandardMaterial color="#1c1c24" roughness={0.8} /></mesh>
-                <mesh position={[0, 1.05, -0.55]} rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.03, 0.03, 2.0, 8]} /><meshStandardMaterial color="#9a9aa5" metalness={0.9} roughness={0.25} /></mesh>
+                {selected.anim === 'press' ? (
+                  <group rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.55, 0.55]}>
+                    <Bodybuilder state={state} mode={phase === 'set' ? 'exercise' : 'idle'} anim={selected.anim} />
+                  </group>
+                ) : (
+                  <Bodybuilder state={state} mode={phase === 'set' ? 'exercise' : 'idle'} anim={selected.anim} />
+                )}
+                {/* Banco, rack y barra para el press banca tumbado */}
+                <mesh position={[0, 0.45, -0.45]}><boxGeometry args={[0.42, 0.1, 1.7]} /><meshStandardMaterial color="#34343f" roughness={0.8} /></mesh>
+                <mesh position={[0, 0.2, 0.25]}><boxGeometry args={[0.36, 0.4, 0.08]} /><meshStandardMaterial color="#5c5c6a" metalness={0.7} roughness={0.4} /></mesh>
+                {[-0.55, 0.55].map((x) => (
+                  <mesh key={x} position={[x, 0.75, -1.15]}><boxGeometry args={[0.08, 1.5, 0.08]} /><meshStandardMaterial color="#4e4e5e" metalness={0.8} roughness={0.35} /></mesh>
+                ))}
+                <mesh position={[0, 1.32, -1.05]} rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.03, 0.03, 2.0, 8]} /><meshStandardMaterial color="#9a9aa5" metalness={0.9} roughness={0.25} /></mesh>
                 {[-0.85, 0.85].map((x) => (
-                  <mesh key={x} position={[x, 1.05, -0.55]} rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.28, 0.28, 0.09, 18]} /><meshStandardMaterial color="#c8102e" roughness={0.5} /></mesh>
+                  <mesh key={x} position={[x, 1.32, -1.05]} rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.28, 0.28, 0.09, 18]} /><meshStandardMaterial color="#c8102e" roughness={0.5} /></mesh>
                 ))}
               </group>
               <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -1.02, 0]}><circleGeometry args={[1.6, 24]} /><meshStandardMaterial color="#15151d" /></mesh>

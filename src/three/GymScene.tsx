@@ -16,12 +16,12 @@ const OBSTACLES: { x: number; z: number; r: number }[] = [
 function Bench({ position, rotation = 0 }: any) {
   return (
     <group position={position} rotation={[0, rotation, 0]}>
-      <mesh position={[0, 0.45, 0]} castShadow><boxGeometry args={[0.4, 0.1, 1.5]} /><meshStandardMaterial color="#1c1c24" roughness={0.8} /></mesh>
-      <mesh position={[0, 0.22, 0.5]}><boxGeometry args={[0.35, 0.45, 0.08]} /><meshStandardMaterial color="#3a3a44" metalness={0.7} roughness={0.4} /></mesh>
-      <mesh position={[0, 0.22, -0.5]}><boxGeometry args={[0.35, 0.45, 0.08]} /><meshStandardMaterial color="#3a3a44" metalness={0.7} roughness={0.4} /></mesh>
+      <mesh position={[0, 0.45, 0]} castShadow><boxGeometry args={[0.4, 0.1, 1.5]} /><meshStandardMaterial color="#34343f" roughness={0.8} /></mesh>
+      <mesh position={[0, 0.22, 0.5]}><boxGeometry args={[0.35, 0.45, 0.08]} /><meshStandardMaterial color="#5c5c6a" metalness={0.7} roughness={0.4} /></mesh>
+      <mesh position={[0, 0.22, -0.5]}><boxGeometry args={[0.35, 0.45, 0.08]} /><meshStandardMaterial color="#5c5c6a" metalness={0.7} roughness={0.4} /></mesh>
       <mesh position={[0, 1.0, -0.55]} rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.03, 0.03, 2.0, 8]} /><meshStandardMaterial color="#9a9aa5" metalness={0.9} roughness={0.25} /></mesh>
       {[-0.85, 0.85].map((x) => (
-        <mesh key={x} position={[x, 1.0, -0.55]} rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.28, 0.28, 0.09, 18]} /><meshStandardMaterial color="#111116" roughness={0.6} /></mesh>
+        <mesh key={x} position={[x, 1.0, -0.55]} rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.28, 0.28, 0.09, 18]} /><meshStandardMaterial color="#26262e" roughness={0.6} /></mesh>
       ))}
     </group>
   );
@@ -30,9 +30,9 @@ function Rack({ position, rotation = 0 }: any) {
   return (
     <group position={position} rotation={[0, rotation, 0]}>
       {[-0.7, 0.7].map((x) => (
-        <mesh key={x} position={[x, 1.15, 0]} castShadow><boxGeometry args={[0.1, 2.3, 0.1]} /><meshStandardMaterial color="#2a2a33" metalness={0.8} roughness={0.35} /></mesh>
+        <mesh key={x} position={[x, 1.15, 0]} castShadow><boxGeometry args={[0.1, 2.3, 0.1]} /><meshStandardMaterial color="#4e4e5e" metalness={0.8} roughness={0.35} /></mesh>
       ))}
-      <mesh position={[0, 2.25, 0]}><boxGeometry args={[1.5, 0.1, 0.1]} /><meshStandardMaterial color="#2a2a33" metalness={0.8} roughness={0.35} /></mesh>
+      <mesh position={[0, 2.25, 0]}><boxGeometry args={[1.5, 0.1, 0.1]} /><meshStandardMaterial color="#4e4e5e" metalness={0.8} roughness={0.35} /></mesh>
       <mesh position={[0, 1.5, 0]} rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.03, 0.03, 2.1, 8]} /><meshStandardMaterial color="#9a9aa5" metalness={0.9} roughness={0.25} /></mesh>
       {[-0.95, 0.95].map((x) => (
         <mesh key={x} position={[x, 1.5, 0]} rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.34, 0.34, 0.1, 18]} /><meshStandardMaterial color="#c8102e" roughness={0.5} /></mesh>
@@ -43,7 +43,7 @@ function Rack({ position, rotation = 0 }: any) {
 function CableTower({ position, rotation = 0 }: any) {
   return (
     <group position={position} rotation={[0, rotation, 0]}>
-      <mesh position={[0, 1.1, 0]} castShadow><boxGeometry args={[0.7, 2.2, 0.5]} /><meshStandardMaterial color="#23232c" metalness={0.7} roughness={0.4} /></mesh>
+      <mesh position={[0, 1.1, 0]} castShadow><boxGeometry args={[0.7, 2.2, 0.5]} /><meshStandardMaterial color="#42424f" metalness={0.7} roughness={0.4} /></mesh>
       <mesh position={[0, 2.05, 0.3]}><boxGeometry args={[0.5, 0.08, 0.08]} /><meshStandardMaterial color="#d4af37" metalness={0.8} roughness={0.3} /></mesh>
       <mesh position={[0, 1.7, 0.3]}><cylinderGeometry args={[0.012, 0.012, 0.7, 6]} /><meshStandardMaterial color="#888" metalness={0.9} /></mesh>
     </group>
@@ -52,12 +52,12 @@ function CableTower({ position, rotation = 0 }: any) {
 function DumbbellRack({ position, rotation = 0 }: any) {
   return (
     <group position={position} rotation={[0, rotation, 0]}>
-      <mesh position={[0, 0.5, 0]}><boxGeometry args={[2.2, 0.08, 0.4]} /><meshStandardMaterial color="#2a2a33" metalness={0.8} roughness={0.35} /></mesh>
+      <mesh position={[0, 0.5, 0]}><boxGeometry args={[2.2, 0.08, 0.4]} /><meshStandardMaterial color="#4e4e5e" metalness={0.8} roughness={0.35} /></mesh>
       {[-0.9, -0.45, 0, 0.45, 0.9].map((x, i) => (
         <group key={x} position={[x, 0.62, 0]}>
           <mesh rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.02, 0.02, 0.3, 6]} /><meshStandardMaterial color="#9a9aa5" metalness={0.9} /></mesh>
           {[-0.13, 0.13].map((dx) => (
-            <mesh key={dx} position={[dx, 0, 0]} rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.07 + i * 0.012, 0.07 + i * 0.012, 0.06, 10]} /><meshStandardMaterial color="#14141a" roughness={0.5} /></mesh>
+            <mesh key={dx} position={[dx, 0, 0]} rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.07 + i * 0.012, 0.07 + i * 0.012, 0.06, 10]} /><meshStandardMaterial color="#2a2a34" roughness={0.5} /></mesh>
           ))}
         </group>
       ))}
@@ -76,7 +76,7 @@ function LegPress({ position, rotation = 0 }: any) {
   return (
     <group position={position} rotation={[0, rotation, 0]}>
       <mesh position={[0, 0.5, 0]} rotation={[0.6, 0, 0]} castShadow><boxGeometry args={[0.8, 1.6, 0.15]} /><meshStandardMaterial color="#23232c" metalness={0.6} roughness={0.4} /></mesh>
-      <mesh position={[0, 0.35, 0.6]}><boxGeometry args={[0.55, 0.12, 0.5]} /><meshStandardMaterial color="#1c1c24" roughness={0.8} /></mesh>
+      <mesh position={[0, 0.35, 0.6]}><boxGeometry args={[0.55, 0.12, 0.5]} /><meshStandardMaterial color="#34343f" roughness={0.8} /></mesh>
       {[-0.55, 0.55].map((x) => (
         <mesh key={x} position={[x, 1.0, -0.3]} rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.3, 0.3, 0.1, 16]} /><meshStandardMaterial color="#111116" /></mesh>
       ))}
@@ -100,7 +100,7 @@ function Environment({ quality }: { quality: string }) {
       <CeilingFan position={[0, 4.3, -8]} />
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, -3]} receiveShadow>
         <planeGeometry args={[42, 44]} />
-        <meshStandardMaterial color="#2c2c3a" roughness={0.8} />
+        <meshStandardMaterial color="#3d3d50" roughness={0.8} />
       </mesh>
       {/* Líneas rojas del suelo */}
       {[-12, 0, 12].map((x) => (
@@ -109,10 +109,10 @@ function Environment({ quality }: { quality: string }) {
         </mesh>
       ))}
       {/* Paredes */}
-      <mesh position={[0, 2.2, 17.5]}><boxGeometry args={[42, 4.4, 0.3]} /><meshStandardMaterial color="#3d3d52" roughness={0.9} /></mesh>
-      <mesh position={[0, 2.2, -24]}><boxGeometry args={[42, 4.4, 0.3]} /><meshStandardMaterial color="#3d3d52" roughness={0.9} /></mesh>
-      <mesh position={[-20.5, 2.2, -3]}><boxGeometry args={[0.3, 4.4, 42]} /><meshStandardMaterial color="#3d3d52" roughness={0.9} /></mesh>
-      <mesh position={[20.5, 2.2, -3]}><boxGeometry args={[0.3, 4.4, 42]} /><meshStandardMaterial color="#3d3d52" roughness={0.9} /></mesh>
+      <mesh position={[0, 2.2, 17.5]}><boxGeometry args={[42, 4.4, 0.3]} /><meshStandardMaterial color="#5a5a76" roughness={0.9} /></mesh>
+      <mesh position={[0, 2.2, -24]}><boxGeometry args={[42, 4.4, 0.3]} /><meshStandardMaterial color="#5a5a76" roughness={0.9} /></mesh>
+      <mesh position={[-20.5, 2.2, -3]}><boxGeometry args={[0.3, 4.4, 42]} /><meshStandardMaterial color="#5a5a76" roughness={0.9} /></mesh>
+      <mesh position={[20.5, 2.2, -3]}><boxGeometry args={[0.3, 4.4, 42]} /><meshStandardMaterial color="#5a5a76" roughness={0.9} /></mesh>
       {/* Panel dorado trasero */}
       <mesh position={[0, 3.1, 17.3]}><boxGeometry args={[14, 0.5, 0.05]} /><meshStandardMaterial color="#d4af37" emissive="#d4af37" emissiveIntensity={0.35} metalness={0.8} /></mesh>
       <mesh position={[0, 2.4, 17.3]}><boxGeometry args={[18, 0.18, 0.05]} /><meshStandardMaterial color="#c8102e" emissive="#c8102e" emissiveIntensity={0.6} /></mesh>
@@ -148,9 +148,9 @@ function Environment({ quality }: { quality: string }) {
       {/* Recepción */}
       <mesh position={[0, 0.55, 15.5]}><boxGeometry args={[4, 1.1, 1]} /><meshStandardMaterial color="#23232c" metalness={0.5} roughness={0.4} /></mesh>
 
-      <ambientLight intensity={1.35} />
-      <hemisphereLight args={["#b9cdea", "#33202a", 0.9]} />
-      <directionalLight position={[10, 16, 8]} intensity={2.3} castShadow={shadows} shadow-mapSize={[1024, 1024]} />
+      <ambientLight intensity={1.7} />
+      <hemisphereLight args={["#cfe0ff", "#3a2630", 1.15]} />
+      <directionalLight position={[10, 16, 8]} intensity={2.9} castShadow={shadows} shadow-mapSize={[1024, 1024]} />
       <spotLight position={[0, 7, -17]} angle={0.6} penumbra={0.5} intensity={120} color="#ffe9a8" target-position={[0, 1, -21]} />
       <pointLight position={[-12, 3.5, 4]} intensity={48} color="#ff5a6e" distance={22} />
       <pointLight position={[12, 3.5, 4]} intensity={44} color="#ffd9a0" distance={22} />
@@ -395,6 +395,8 @@ export default function GymScene({ state, input, cameraMode, onZone }: SceneProp
 
   return (
     <group>
+      <color attach="background" args={['#17171f']} />
+      <fog attach="fog" args={['#17171f', 30, 70]} />
       <Environment quality={state.settings.quality} />
       {npcs.map((n, i) => (
         <NpcAgent key={i} state={n.s} kind={n.kind} start={n.start} />

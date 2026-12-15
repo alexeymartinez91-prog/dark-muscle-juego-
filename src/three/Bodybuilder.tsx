@@ -152,13 +152,13 @@ export default function Bodybuilder({ state, mode, anim = 'press', poseJoints, w
                 <meshStandardMaterial {...skinMat} />
               </mesh>
               {/* Zapatilla */}
-              <group position={[0, -0.45, 0.02]}>
+              <group position={[0, -0.44, 0.03]}>
                 <mesh>
-                  <boxGeometry args={[0.13, 0.08, 0.3]} />
-                  <meshStandardMaterial color="#e8e8ee" roughness={0.5} />
+                  <boxGeometry args={[0.14, 0.09, 0.34]} />
+                  <meshStandardMaterial color="#f2f2f8" roughness={0.45} />
                 </mesh>
-                <mesh position={[0, 0.02, 0.13]}>
-                  <sphereGeometry args={[0.06, 10, 8]} />
+                <mesh position={[0, -0.01, 0.16]}>
+                  <sphereGeometry args={[0.045, 10, 8]} />
                   <meshStandardMaterial color="#c8102e" roughness={0.5} />
                 </mesh>
               </group>

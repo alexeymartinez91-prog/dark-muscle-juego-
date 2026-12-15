@@ -15,7 +15,7 @@ function PressBar() {
   const ref = React.useRef<THREE.Group>(null!);
   useFrame(({ clock }) => {
     const ph = (Math.sin(clock.getElapsedTime() * 2.4) + 1) / 2;
-    if (ref.current) ref.current.position.y = 1.06 + ph * 0.2;
+    if (ref.current) ref.current.position.y = 0.62 + 0.36 * Math.sin(0.9 + ph * 0.8) + 0.3 * Math.sin(2.46 - ph * 1.01);
   });
   return (
     <group ref={ref} position={[0, 1.16, -0.95]}>

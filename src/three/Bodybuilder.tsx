@@ -73,7 +73,7 @@ export default function Bodybuilder({ state, mode, anim = 'press', poseJoints, w
     } else if (mode === 'exercise') {
       const ph = (Math.sin(t * 2.4) + 1) / 2;
       switch (anim) {
-        case 'press': if (lying) { aL = [-(0.9 + ph * 0.8), 0, 0.25]; aR = [-(0.9 + ph * 0.8), 0, -0.25]; fL = [-1.56 + ph * 1.81, 0, 0]; fR = [-1.56 + ph * 1.81, 0, 0]; lL = [0.45, 0, 0.5]; lR = [0.45, 0, -0.5]; sL = [1.12, 0, 0]; sR = [1.12, 0, 0]; } else { aL = [-0.55 - ph * 1.15, 0, 0.25]; aR = [-0.55 - ph * 1.15, 0, -0.25]; fL = [-1.5 + ph * 1.3, 0, 0]; fR = [-1.5 + ph * 1.3, 0, 0]; } break;
+        case 'press': if (lying) { aL = [-(0.9 + ph * 0.8), 0, 0.25]; aR = [-(0.9 + ph * 0.8), 0, -0.25]; fL = [-1.56 + ph * 1.81, 0, 0]; fR = [-1.56 + ph * 1.81, 0, 0]; lL = [0.45, 0, 0.65]; lR = [0.45, 0, -0.65]; sL = [1.12, 0, 0]; sR = [1.12, 0, 0]; } else { aL = [-0.55 - ph * 1.15, 0, 0.25]; aR = [-0.55 - ph * 1.15, 0, -0.25]; fL = [-1.5 + ph * 1.3, 0, 0]; fR = [-1.5 + ph * 1.3, 0, 0]; } break;
         case 'curl': fL = [-0.2 - ph * 2.1, 0, 0]; fR = [-0.2 - ph * 2.1, 0, 0]; break;
         case 'squat': { const d = ph * 0.55; lL = [-d * 1.6, 0, 0.08]; lR = [-d * 1.6, 0, -0.08]; sL = [d * 1.4, 0, 0]; sR = [d * 1.4, 0, 0]; tx = d * 0.5; rootY = -d * 0.5; aL = [-0.4, 0, 0.3]; aR = [-0.4, 0, -0.3]; break; }
         case 'row': tx = 0.55; aL = [0.5 - ph * 1.1, 0, 0.15]; aR = [0.5 - ph * 1.1, 0, -0.15]; fL = [-0.3 - ph * 1.4, 0, 0]; fR = [-0.3 - ph * 1.4, 0, 0]; break;
@@ -152,7 +152,7 @@ export default function Bodybuilder({ state, mode, anim = 'press', poseJoints, w
                 <meshStandardMaterial {...skinMat} />
               </mesh>
               {/* Zapatilla */}
-              <group position={[0, -0.45, 0.02]} rotation={[lying ? Math.PI / 2 : 0, 0, 0]}>
+              <group position={[0, -0.45, 0.02]}>
                 <mesh>
                   <boxGeometry args={[0.13, 0.08, 0.3]} />
                   <meshStandardMaterial color="#e8e8ee" roughness={0.5} />

@@ -9,6 +9,7 @@ interface Props {
   anim?: AnimType;
   poseJoints?: Record<string, [number, number, number]>;
   walkSpeed?: React.MutableRefObject<number>;
+  lying?: boolean;
   simple?: boolean;
   tint?: string;
 }
@@ -18,7 +19,7 @@ interface Props {
 // cuádriceps, gemelos) que escalan con el progreso real de cada grupo muscular.
 const s3 = (size: number, base = 0.55) => base + (size / 100) * 1.05;
 
-export default function Bodybuilder({ state, mode, anim = 'press', poseJoints, walkSpeed, simple, tint }: Props) {
+export default function Bodybuilder({ state, mode, anim = 'press', poseJoints, walkSpeed, lying, simple, tint }: Props) {
   const root = useRef<THREE.Group>(null!);
   const torso = useRef<THREE.Group>(null!);
   const armL = useRef<THREE.Group>(null!); const armR = useRef<THREE.Group>(null!);
@@ -72,7 +73,7 @@ export default function Bodybuilder({ state, mode, anim = 'press', poseJoints, w
     } else if (mode === 'exercise') {
       const ph = (Math.sin(t * 2.4) + 1) / 2;
       switch (anim) {
-        case 'press': aL = [-0.5 - ph * 1.0, 0, 0.25]; aR = [-0.5 - ph * 1.0, 0, -0.25]; fL = [-1.3 + ph * 1.1, 0, 0]; fR = [-1.3 + ph * 1.1, 0, 0]; break;
+        case 'press': aL = [-0.5 - ph * 1.0, 0, 0.25]; aR = [-0.5 - ph * 1.0, 0, -0.25]; fL = [-1.3 + ph * 1.1, 0, 0]; fR = [-1.3 + ph * 1.1, 0, 0]; if (lying) { lL = [0.75, 0, 0.3]; lR = [0.75, 0, -0.3]; sL = [1.35, 0, 0]; sR = [1.35, 0, 0]; } break;
         case 'curl': fL = [-0.2 - ph * 2.1, 0, 0]; fR = [-0.2 - ph * 2.1, 0, 0]; break;
         case 'squat': { const d = ph * 0.55; lL = [-d * 1.6, 0, 0.08]; lR = [-d * 1.6, 0, -0.08]; sL = [d * 1.4, 0, 0]; sR = [d * 1.4, 0, 0]; tx = d * 0.5; rootY = -d * 0.5; aL = [-0.4, 0, 0.3]; aR = [-0.4, 0, -0.3]; break; }
         case 'row': tx = 0.55; aL = [0.5 - ph * 1.1, 0, 0.15]; aR = [0.5 - ph * 1.1, 0, -0.15]; fL = [-0.3 - ph * 1.4, 0, 0]; fR = [-0.3 - ph * 1.4, 0, 0]; break;
@@ -222,7 +223,7 @@ export default function Bodybuilder({ state, mode, anim = 'press', poseJoints, w
         </mesh>
         {/* Volumen de pectorales bajo la camiseta */}
         {[-1, 1].map((sgn) => (
-          <mesh key={sgn} position={[sgn * chestW * 0.25, 0.44, 0.155 * chestS]} scale={[1.15, 0.85, 0.4]}>
+          <mesh key={sgn} position={[sgn * chestW * 0.25, 0.44, 0.145 * chestS]} scale={[1.2, 0.85, 0.3]}>
             <sphereGeometry args={[0.13 * chestS, seg, seg]} />
             <meshStandardMaterial color={p.topColor} roughness={0.8} />
           </mesh>

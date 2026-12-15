@@ -186,9 +186,9 @@ export default function TrainPanel({ zoneFilter }: { zoneFilter?: string }) {
               <pointLight position={[-3, 2, 2]} intensity={10} color="#c8102e" />
               <group position={[0, -1.02, 0]}>
                 {selected.anim === 'press' ? (
-                  <group rotation={[0, 0.5, 0]} scale={[1.2, 1.2, 1.2]}>
+                  <group rotation={[0, Math.PI - 0.55, 0]} scale={[1.45, 1.45, 1.45]}>
                     <group rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.55, 0.55]}>
-                      <Bodybuilder state={state} mode="exercise" anim={selected.anim} />
+                      <Bodybuilder state={state} mode="exercise" anim={selected.anim} lying />
                     </group>
                     <PressBar />
                   </group>
@@ -197,7 +197,7 @@ export default function TrainPanel({ zoneFilter }: { zoneFilter?: string }) {
                 )}
                 {/* Banco y rack para el press banca tumbado */}
                 {selected.anim === 'press' && (
-                  <group rotation={[0, 0.5, 0]} scale={[1.2, 1.2, 1.2]}>
+                  <group rotation={[0, Math.PI - 0.55, 0]} scale={[1.45, 1.45, 1.45]}>
                     <mesh position={[0, 0.45, -0.45]}><boxGeometry args={[0.42, 0.1, 1.7]} /><meshStandardMaterial color="#8a2432" roughness={0.7} /></mesh>
                     <mesh position={[0, 0.2, 0.25]}><boxGeometry args={[0.36, 0.4, 0.08]} /><meshStandardMaterial color="#9a9aa8" metalness={0.7} roughness={0.4} /></mesh>
                     <mesh position={[0, 0.2, -1.05]}><boxGeometry args={[0.36, 0.4, 0.08]} /><meshStandardMaterial color="#9a9aa8" metalness={0.7} roughness={0.4} /></mesh>

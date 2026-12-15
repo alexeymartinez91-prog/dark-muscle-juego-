@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
-import { Canvas } from '@react-three/fiber';
+import { Canvas, useFrame } from '@react-three/fiber';
+import * as THREE from 'three';
 import { useGame } from '../game/store';
 import { EXERCISES, TECHNIQUES, PRESET_ROUTINES } from '../game/data';
 import { MUSCLES } from '../game/types';
@@ -9,6 +10,22 @@ import Bodybuilder from '../three/Bodybuilder';
 import { Bar, Card, TimingBar, Countdown, Modal } from './components';
 
 type Phase = 'config' | 'set' | 'rest' | 'done';
+
+function PressBar() {
+  const ref = React.useRef<THREE.Group>(null!);
+  useFrame(({ clock }) => {
+    const ph = (Math.sin(clock.getElapsedTime() * 2.4) + 1) / 2;
+    if (ref.current) ref.current.position.y = 0.95 + ph * 0.38;
+  });
+  return (
+    <group ref={ref} position={[0, 1.15, -1.05]}>
+      <mesh rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.03, 0.03, 2.0, 8]} /><meshStandardMaterial color="#c8c8d4" metalness={0.9} roughness={0.25} /></mesh>
+      {[-0.85, 0.85].map((x) => (
+        <mesh key={x} position={[x, 0, 0]} rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.28, 0.28, 0.09, 18]} /><meshStandardMaterial color="#c8102e" roughness={0.5} /></mesh>
+      ))}
+    </group>
+  );
+}
 
 export default function TrainPanel({ zoneFilter }: { zoneFilter?: string }) {
   const { state, update, toast } = useGame();
@@ -169,22 +186,27 @@ export default function TrainPanel({ zoneFilter }: { zoneFilter?: string }) {
               <pointLight position={[-3, 2, 2]} intensity={10} color="#c8102e" />
               <group position={[0, -1.02, 0]}>
                 {selected.anim === 'press' ? (
-                  <group rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.55, 0.55]}>
-                    <Bodybuilder state={state} mode={phase === 'set' ? 'exercise' : 'idle'} anim={selected.anim} />
+                  <group rotation={[0, 0.5, 0]} scale={[1.2, 1.2, 1.2]}>
+                    <group rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.55, 0.55]}>
+                      <Bodybuilder state={state} mode="exercise" anim={selected.anim} />
+                    </group>
+                    <PressBar />
                   </group>
                 ) : (
                   <Bodybuilder state={state} mode={phase === 'set' ? 'exercise' : 'idle'} anim={selected.anim} />
                 )}
-                {/* Banco, rack y barra para el press banca tumbado */}
-                <mesh position={[0, 0.45, -0.45]}><boxGeometry args={[0.42, 0.1, 1.7]} /><meshStandardMaterial color="#34343f" roughness={0.8} /></mesh>
-                <mesh position={[0, 0.2, 0.25]}><boxGeometry args={[0.36, 0.4, 0.08]} /><meshStandardMaterial color="#5c5c6a" metalness={0.7} roughness={0.4} /></mesh>
-                {[-0.55, 0.55].map((x) => (
-                  <mesh key={x} position={[x, 0.75, -1.15]}><boxGeometry args={[0.08, 1.5, 0.08]} /><meshStandardMaterial color="#4e4e5e" metalness={0.8} roughness={0.35} /></mesh>
-                ))}
-                <mesh position={[0, 1.32, -1.05]} rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.03, 0.03, 2.0, 8]} /><meshStandardMaterial color="#9a9aa5" metalness={0.9} roughness={0.25} /></mesh>
-                {[-0.85, 0.85].map((x) => (
-                  <mesh key={x} position={[x, 1.32, -1.05]} rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.28, 0.28, 0.09, 18]} /><meshStandardMaterial color="#c8102e" roughness={0.5} /></mesh>
-                ))}
+                {/* Banco y rack para el press banca tumbado */}
+                {selected.anim === 'press' && (
+                  <group rotation={[0, 0.5, 0]} scale={[1.2, 1.2, 1.2]}>
+                    <mesh position={[0, 0.45, -0.45]}><boxGeometry args={[0.42, 0.1, 1.7]} /><meshStandardMaterial color="#8a2432" roughness={0.7} /></mesh>
+                    <mesh position={[0, 0.2, 0.25]}><boxGeometry args={[0.36, 0.4, 0.08]} /><meshStandardMaterial color="#9a9aa8" metalness={0.7} roughness={0.4} /></mesh>
+                    <mesh position={[0, 0.2, -1.05]}><boxGeometry args={[0.36, 0.4, 0.08]} /><meshStandardMaterial color="#9a9aa8" metalness={0.7} roughness={0.4} /></mesh>
+                    {[-0.55, 0.55].map((x) => (
+                      <mesh key={x} position={[x, 0.75, -1.15]}><boxGeometry args={[0.09, 1.5, 0.09]} /><meshStandardMaterial color="#b8b8c8" metalness={0.85} roughness={0.3} /></mesh>
+                    ))}
+                  </group>
+                )}
+
               </group>
               <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -1.02, 0]}><circleGeometry args={[1.6, 24]} /><meshStandardMaterial color="#15151d" /></mesh>
             </Canvas>

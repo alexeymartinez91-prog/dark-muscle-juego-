@@ -220,6 +220,13 @@ export default function Bodybuilder({ state, mode, anim = 'press', poseJoints, w
           <boxGeometry args={[chestW + 0.03, 0.2, 0.33 * chestS]} />
           <meshStandardMaterial color={p.topColor} roughness={0.8} />
         </mesh>
+        {/* Volumen de pectorales bajo la camiseta */}
+        {[-1, 1].map((sgn) => (
+          <mesh key={sgn} position={[sgn * chestW * 0.25, 0.44, 0.155 * chestS]} scale={[1.15, 0.85, 0.4]}>
+            <sphereGeometry args={[0.13 * chestS, seg, seg]} />
+            <meshStandardMaterial color={p.topColor} roughness={0.8} />
+          </mesh>
+        ))}
         {[-1, 1].map((sgn) => (
           <mesh key={sgn} position={[sgn * chestW * 0.32, 0.6, 0]}>
             <boxGeometry args={[0.09, 0.1, 0.26 * chestS]} />

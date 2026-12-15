@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Canvas } from '@react-three/fiber';
 import GymScene, { InputRef } from '../three/GymScene';
 import { useGame } from '../game/store';
@@ -46,6 +46,21 @@ export default function WorldScreen({ go }: { go: (s: Screen, zoneFilter?: strin
     setKnob({ x: dx * 34, y: dy * 34 });
   };
   const joyEnd = () => { joyActive.current = null; input.current.x = 0; input.current.y = 0; setKnob({ x: 0, y: 0 }); };
+
+  // Teclado (WASD / flechas) para jugar también en ordenador
+  useEffect(() => {
+    const keys = new Set<string>();
+    const apply = () => {
+      if (joyActive.current !== null) return;
+      input.current.x = (keys.has('d') || keys.has('arrowright') ? 1 : 0) - (keys.has('a') || keys.has('arrowleft') ? 1 : 0);
+      input.current.y = (keys.has('s') || keys.has('arrowdown') ? 1 : 0) - (keys.has('w') || keys.has('arrowup') ? 1 : 0);
+    };
+    const down = (e: KeyboardEvent) => { keys.add(e.key.toLowerCase()); apply(); };
+    const up = (e: KeyboardEvent) => { keys.delete(e.key.toLowerCase()); apply(); };
+    window.addEventListener('keydown', down);
+    window.addEventListener('keyup', up);
+    return () => { window.removeEventListener('keydown', down); window.removeEventListener('keyup', up); };
+  }, []);
 
   const zoneInfo = ZONES.find((z) => z.id === zone);
   const action = zone ? ZONE_ACTION[zone] : null;

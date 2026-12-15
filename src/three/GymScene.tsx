@@ -195,8 +195,9 @@ export default function GymScene({ state, input, cameraMode, onZone }: SceneProp
       const speed = 4.2 * Math.min(1, mag);
       const sin = Math.sin(inp.yaw), cos = Math.cos(inp.yaw);
       // adelante = -y del joystick en dirección de la cámara
-      const mx = (inp.x * cos - inp.y * sin) * speed * dt;
-      const mz = (-inp.x * sin - inp.y * cos) * speed * dt;
+      // Joystick: arriba (y<0) = avanzar hacia donde mira la cámara; derecha (x>0) = derecha de cámara
+      const mx = (inp.x * cos + inp.y * sin) * speed * dt;
+      const mz = (-inp.x * sin + inp.y * cos) * speed * dt;
       pos.current.x += mx; pos.current.z += mz;
       pos.current.x = THREE.MathUtils.clamp(pos.current.x, -19, 19);
       pos.current.z = THREE.MathUtils.clamp(pos.current.z, -18.5, 16.5);

@@ -13,7 +13,10 @@ interface Props {
   tint?: string;
 }
 
-const s3 = (size: number, base = 0.55) => base + (size / 100) * 0.85;
+// Personaje 3D estilizado estilo juego de culturismo móvil: proporciones heroicas,
+// V-taper, músculos con volumen propio (pectorales, dorsales, deltoides, bíceps,
+// cuádriceps, gemelos) que escalan con el progreso real de cada grupo muscular.
+const s3 = (size: number, base = 0.55) => base + (size / 100) * 1.05;
 
 export default function Bodybuilder({ state, mode, anim = 'press', poseJoints, walkSpeed, simple, tint }: Props) {
   const root = useRef<THREE.Group>(null!);
@@ -26,11 +29,12 @@ export default function Bodybuilder({ state, mode, anim = 'press', poseJoints, w
 
   const M = state.muscles;
   const p = state.profile;
-  const hScale = p.heightCm / 178;
+  const hScale = (p.heightCm / 178) * 1.02;
   const bf = state.bodyFat;
-  const belly = 1 + Math.max(0, (bf - 12)) * 0.012;
+  const belly = 1 + Math.max(0, (bf - 11)) * 0.016;
   const skin = tint || p.skin;
-  const def = 1 - Math.min(0.25, Math.max(0, (bf - 8)) * 0.01); // definición visual
+  // Definición: cuánto se marcan abdominales y separaciones según la grasa
+  const def = Math.max(0.12, Math.min(1, 1.25 - bf / 13));
 
   const set = (g: THREE.Group, x: number, y: number, z: number, k = 0.18) => {
     g.rotation.x += (x - g.rotation.x) * k;
@@ -42,9 +46,9 @@ export default function Bodybuilder({ state, mode, anim = 'press', poseJoints, w
     const t = clock.getElapsedTime();
     if (!root.current) return;
     let tx = 0, ty = 0;
-    let aL: [number, number, number] = [0, 0, 0.12], aR: [number, number, number] = [0, 0, -0.12];
-    let fL: [number, number, number] = [-0.15, 0, 0], fR: [number, number, number] = [-0.15, 0, 0];
-    let lL: [number, number, number] = [0, 0, 0.06], lR: [number, number, number] = [0, 0, -0.06];
+    let aL: [number, number, number] = [0, 0, 0.16], aR: [number, number, number] = [0, 0, -0.16];
+    let fL: [number, number, number] = [-0.18, 0, 0], fR: [number, number, number] = [-0.18, 0, 0];
+    let lL: [number, number, number] = [0, 0, 0.07], lR: [number, number, number] = [0, 0, -0.07];
     let sL: [number, number, number] = [0.05, 0, 0], sR: [number, number, number] = [0.05, 0, 0];
     let rootY = 0;
 
@@ -66,7 +70,7 @@ export default function Bodybuilder({ state, mode, anim = 'press', poseJoints, w
       if (j.torso) { tx = j.torso[0]; ty = j.torso[1]; }
       rootY = Math.sin(t * 2.2) * 0.008;
     } else if (mode === 'exercise') {
-      const ph = (Math.sin(t * 2.4) + 1) / 2; // 0..1
+      const ph = (Math.sin(t * 2.4) + 1) / 2;
       switch (anim) {
         case 'press': aL = [-0.5 - ph * 1.0, 0, 0.25]; aR = [-0.5 - ph * 1.0, 0, -0.25]; fL = [-1.3 + ph * 1.1, 0, 0]; fR = [-1.3 + ph * 1.1, 0, 0]; break;
         case 'curl': fL = [-0.2 - ph * 2.1, 0, 0]; fR = [-0.2 - ph * 2.1, 0, 0]; break;
@@ -89,126 +93,254 @@ export default function Bodybuilder({ state, mode, anim = 'press', poseJoints, w
     root.current.position.y += (rootY - root.current.position.y) * 0.3;
   });
 
-  const chestW = 0.52 * s3(M.pecho.size, 0.8) * belly;
-  const backW = 0.5 * s3(M.espalda.size, 0.8);
-  const armRr = 0.085 * s3((M.biceps.size + M.triceps.size) / 2, 0.7) * def;
-  const foreRr = 0.07 * s3(M.antebrazos.size, 0.65);
-  const thighR = 0.13 * s3(M.cuadriceps.size, 0.7);
-  const calfR = 0.09 * s3(M.gemelos.size, 0.65);
-  const deltR = 0.11 * s3(M.hombros.size, 0.7);
-  const gluteS = s3(M.gluteos.size, 0.75);
-  const absS = s3(M.abdominales.size, 0.7);
+  // Medidas heroicas según progreso
+  const chestS = s3(M.pecho.size, 0.72);
+  const chestW = 0.6 * chestS * belly;
+  const waistW = 0.33 * belly * (1 - (M.abdominales.size / 100) * 0.14);
+  const latS = s3(M.espalda.size, 0.7);
+  const deltR = 0.125 * s3(M.hombros.size, 0.62);
+  const armRad = 0.092 * s3((M.biceps.size + M.triceps.size) / 2, 0.58);
+  const bicepS = s3(M.biceps.size, 0.55);
+  const tricepS = s3(M.triceps.size, 0.55);
+  const foreRad = 0.072 * s3(M.antebrazos.size, 0.6);
+  const thighR = 0.14 * s3(M.cuadriceps.size, 0.62);
+  const quadS = s3(M.cuadriceps.size, 0.6);
+  const hamS = s3(M.isquios.size, 0.6);
+  const calfR = 0.092 * s3(M.gemelos.size, 0.58);
+  const gluteS = s3(M.gluteos.size, 0.7);
+  const absS = s3(M.abdominales.size, 0.65);
+  const skinMat = { color: skin, roughness: 0.42 };
+  const seg = simple ? 10 : 18;
 
   return (
     <group ref={root} scale={[hScale, hScale, hScale]}>
-      {/* Piernas */}
+      {/* Piernas con cuádriceps, isquios y gemelos con volumen */}
       {(['L', 'R'] as const).map((side) => {
-        const x = side === 'L' ? -0.14 : 0.14;
+        const x = side === 'L' ? -0.15 : 0.15;
+        const sgn = side === 'L' ? -1 : 1;
         return (
           <group key={side} ref={side === 'L' ? legL : legR} position={[x, 0.98, 0]}>
-            <mesh position={[0, -0.24, 0]} castShadow={!simple}>
-              <capsuleGeometry args={[thighR, 0.34, 4, 10]} />
-              <meshStandardMaterial color={skin} roughness={0.65} />
+            <mesh position={[0, -0.23, 0]} castShadow={!simple}>
+              <capsuleGeometry args={[thighR, 0.32, 6, seg]} />
+              <meshStandardMaterial {...skinMat} />
+            </mesh>
+            {/* Cuádriceps (lágrima frontal) */}
+            <mesh position={[sgn * 0.02, -0.3, 0.07]} scale={[0.75, 1.25, 0.7]} castShadow={!simple}>
+              <sphereGeometry args={[thighR * 0.82 * quadS, seg, seg]} />
+              <meshStandardMaterial {...skinMat} />
+            </mesh>
+            {/* Isquiosurales */}
+            <mesh position={[0, -0.26, -0.07]} scale={[0.8, 1.2, 0.65]} castShadow={!simple}>
+              <sphereGeometry args={[thighR * 0.78 * hamS, seg, seg]} />
+              <meshStandardMaterial {...skinMat} />
+            </mesh>
+            {/* Pantalón corto */}
+            <mesh position={[0, -0.1, 0]}>
+              <cylinderGeometry args={[thighR + 0.035, thighR + 0.045, 0.24, seg]} />
+              <meshStandardMaterial color={p.bottomColor} roughness={0.75} />
             </mesh>
             <group ref={side === 'L' ? shinL : shinR} position={[0, -0.48, 0]}>
               <mesh position={[0, -0.2, -0.01]} castShadow={!simple}>
-                <capsuleGeometry args={[calfR, 0.3, 4, 10]} />
-                <meshStandardMaterial color={skin} roughness={0.65} />
+                <capsuleGeometry args={[calfR, 0.28, 6, seg]} />
+                <meshStandardMaterial {...skinMat} />
               </mesh>
+              {/* Gemelo (diamante) */}
+              <mesh position={[0, -0.13, -0.045]} scale={[0.85, 1.3, 0.8]} castShadow={!simple}>
+                <sphereGeometry args={[calfR * 0.95, seg, seg]} />
+                <meshStandardMaterial {...skinMat} />
+              </mesh>
+              {/* Zapatilla */}
               <mesh position={[0, -0.46, 0.05]}>
-                <boxGeometry args={[0.11, 0.07, 0.26]} />
-                <meshStandardMaterial color={p.bottomColor} roughness={0.5} />
+                <boxGeometry args={[0.12, 0.07, 0.27]} />
+                <meshStandardMaterial color="#e8e8ee" roughness={0.5} />
+              </mesh>
+              <mesh position={[0, -0.44, 0.17]}>
+                <sphereGeometry args={[0.055, 10, 8]} />
+                <meshStandardMaterial color="#c8102e" roughness={0.5} />
               </mesh>
             </group>
           </group>
         );
       })}
-      {/* Cadera / glúteos */}
-      <mesh position={[0, 1.02, -0.02]} castShadow={!simple}>
-        <boxGeometry args={[0.36 * gluteS, 0.2, 0.24 * gluteS]} />
-        <meshStandardMaterial color={p.bottomColor} roughness={0.7} />
+
+      {/* Cadera y glúteos */}
+      <mesh position={[0, 1.04, 0]} castShadow={!simple}>
+        <boxGeometry args={[0.37 * gluteS, 0.2, 0.25 * gluteS]} />
+        <meshStandardMaterial color={p.bottomColor} roughness={0.75} />
       </mesh>
-      {/* Torso */}
-      <group ref={torso} position={[0, 1.1, 0]}>
-        <mesh position={[0, 0.16, 0.01]} castShadow={!simple}>
-          <boxGeometry args={[0.34 * absS * belly, 0.3, 0.2 * belly]} />
-          <meshStandardMaterial color={skin} roughness={0.6} />
+      {[-1, 1].map((sgn) => (
+        <mesh key={sgn} position={[sgn * 0.1, 1.02, -0.11]} scale={[1, 0.9, 0.8]} castShadow={!simple}>
+          <sphereGeometry args={[0.095 * gluteS, seg, seg]} />
+          <meshStandardMaterial color={p.bottomColor} roughness={0.75} />
         </mesh>
+      ))}
+
+      {/* Torso: cintura estrecha, pectorales, dorsales, trapecios y abdominales */}
+      <group ref={torso} position={[0, 1.12, 0]}>
+        {/* Abdomen / cintura */}
+        <mesh position={[0, 0.14, 0.01]} castShadow={!simple}>
+          <boxGeometry args={[waistW, 0.3, 0.2 * belly]} />
+          <meshStandardMaterial {...skinMat} />
+        </mesh>
+        {/* Tableta de abdominales (se marca con la definición) */}
+        {[-1, 1].map((sx) => [0, 1, 2].map((row) => (
+          <mesh key={sx + '-' + row} position={[sx * 0.055 * absS, 0.24 - row * 0.085, 0.105 * belly]} scale={[1, 1, def]}>
+            <sphereGeometry args={[0.042 * absS, 10, 8]} />
+            <meshStandardMaterial {...skinMat} />
+          </mesh>
+        )))}
+        {/* Pecho base */}
         <mesh position={[0, 0.42, 0]} castShadow={!simple}>
-          <boxGeometry args={[chestW, 0.34, 0.26 * s3(M.pecho.size, 0.8)]} />
-          <meshStandardMaterial color={skin} roughness={0.55} />
+          <boxGeometry args={[chestW, 0.34, 0.27 * chestS]} />
+          <meshStandardMaterial {...skinMat} />
         </mesh>
-        <mesh position={[0, 0.42, -0.1]} castShadow={!simple}>
-          <boxGeometry args={[backW, 0.36, 0.1]} />
-          <meshStandardMaterial color={skin} roughness={0.6} />
-        </mesh>
-        {/* Camiseta / top */}
-        <mesh position={[0, 0.44, 0]}>
-          <boxGeometry args={[chestW + 0.02, 0.2, 0.28 * s3(M.pecho.size, 0.8)]} />
+        {/* Pectorales */}
+        {[-1, 1].map((sgn) => (
+          <mesh key={sgn} position={[sgn * chestW * 0.25, 0.44, 0.13 * chestS]} scale={[1.15, 0.85, 0.55]} castShadow={!simple}>
+            <sphereGeometry args={[0.13 * chestS, seg, seg]} />
+            <meshStandardMaterial {...skinMat} />
+          </mesh>
+        ))}
+        {/* Dorsales (alas) */}
+        {[-1, 1].map((sgn) => (
+          <mesh key={sgn} position={[sgn * chestW * 0.44, 0.36, -0.09]} rotation={[0, 0, sgn * -0.45]} scale={[0.55, 1.35, 0.5]} castShadow={!simple}>
+            <sphereGeometry args={[0.17 * latS, seg, seg]} />
+            <meshStandardMaterial {...skinMat} />
+          </mesh>
+        ))}
+        {/* Trapecios */}
+        {[-1, 1].map((sgn) => (
+          <mesh key={sgn} position={[sgn * 0.13, 0.6, -0.03]} rotation={[0.2, 0, sgn * -0.5]} castShadow={!simple}>
+            <boxGeometry args={[0.2 * latS, 0.07, 0.16]} />
+            <meshStandardMaterial {...skinMat} />
+          </mesh>
+        ))}
+        {/* Camiseta de tirantes */}
+        <mesh position={[0, 0.46, 0]}>
+          <boxGeometry args={[chestW + 0.03, 0.2, 0.29 * chestS]} />
           <meshStandardMaterial color={p.topColor} roughness={0.8} />
         </mesh>
-        {/* Brazos */}
+        {[-1, 1].map((sgn) => (
+          <mesh key={sgn} position={[sgn * chestW * 0.32, 0.6, 0]}>
+            <boxGeometry args={[0.09, 0.1, 0.26 * chestS]} />
+            <meshStandardMaterial color={p.topColor} roughness={0.8} />
+          </mesh>
+        ))}
+        {/* Cuello */}
+        <mesh position={[0, 0.64, 0]}>
+          <cylinderGeometry args={[0.062, 0.075, 0.12, seg]} />
+          <meshStandardMaterial {...skinMat} />
+        </mesh>
+
+        {/* Brazos: deltoides, bíceps, tríceps y antebrazos */}
         {(['L', 'R'] as const).map((side) => {
-          const x = side === 'L' ? -(chestW / 2 + 0.06) : chestW / 2 + 0.06;
+          const sgn = side === 'L' ? -1 : 1;
+          const x = sgn * (chestW / 2 + 0.07);
           return (
-            <group key={side} ref={side === 'L' ? armL : armR} position={[x, 0.54, 0]}>
+            <group key={side} ref={side === 'L' ? armL : armR} position={[x, 0.55, 0]}>
               <mesh castShadow={!simple}>
-                <sphereGeometry args={[deltR, 12, 10]} />
-                <meshStandardMaterial color={skin} roughness={0.55} />
+                <sphereGeometry args={[deltR, seg, seg]} />
+                <meshStandardMaterial {...skinMat} />
               </mesh>
-              <mesh position={[0, -0.17, 0]} castShadow={!simple}>
-                <capsuleGeometry args={[armRr, 0.2, 4, 10]} />
-                <meshStandardMaterial color={skin} roughness={0.55} />
+              <mesh position={[sgn * deltR * 0.55, -0.03, 0]} castShadow={!simple}>
+                <sphereGeometry args={[deltR * 0.8, seg, seg]} />
+                <meshStandardMaterial {...skinMat} />
               </mesh>
-              <group ref={side === 'L' ? foreL : foreR} position={[0, -0.34, 0]}>
-                <mesh position={[0, -0.13, 0]} castShadow={!simple}>
-                  <capsuleGeometry args={[foreRr, 0.18, 4, 10]} />
-                  <meshStandardMaterial color={skin} roughness={0.6} />
+              <mesh position={[0, -0.18, 0]} castShadow={!simple}>
+                <capsuleGeometry args={[armRad, 0.18, 6, seg]} />
+                <meshStandardMaterial {...skinMat} />
+              </mesh>
+              {/* Bíceps */}
+              <mesh position={[0, -0.13, 0.045]} scale={[0.85, 1.25, 0.8]} castShadow={!simple}>
+                <sphereGeometry args={[armRad * 0.9 * bicepS, seg, seg]} />
+                <meshStandardMaterial {...skinMat} />
+              </mesh>
+              {/* Tríceps */}
+              <mesh position={[0, -0.16, -0.045]} scale={[0.85, 1.2, 0.8]} castShadow={!simple}>
+                <sphereGeometry args={[armRad * 0.88 * tricepS, seg, seg]} />
+                <meshStandardMaterial {...skinMat} />
+              </mesh>
+              <group ref={side === 'L' ? foreL : foreR} position={[0, -0.36, 0]}>
+                <mesh position={[0, -0.12, 0]} castShadow={!simple}>
+                  <capsuleGeometry args={[foreRad, 0.16, 6, seg]} />
+                  <meshStandardMaterial {...skinMat} />
+                </mesh>
+                <mesh position={[0, -0.08, 0.02]} scale={[0.9, 1.2, 0.85]} castShadow={!simple}>
+                  <sphereGeometry args={[foreRad * 0.95, seg, seg]} />
+                  <meshStandardMaterial {...skinMat} />
                 </mesh>
                 <mesh position={[0, -0.3, 0]}>
-                  <sphereGeometry args={[0.055, 8, 8]} />
-                  <meshStandardMaterial color={skin} roughness={0.6} />
+                  <sphereGeometry args={[0.06, 12, 10]} />
+                  <meshStandardMaterial {...skinMat} />
                 </mesh>
               </group>
             </group>
           );
         })}
-        {/* Cabeza */}
-        <group ref={head} position={[0, 0.72, 0]}>
-          <mesh castShadow={!simple}>
-            <sphereGeometry args={[0.13, 16, 14]} />
-            <meshStandardMaterial color={skin} roughness={0.55} />
+
+        {/* Cabeza con rasgos */}
+        <group ref={head} position={[0, 0.76, 0]}>
+          <mesh scale={[0.95, 1.08, 0.98]} castShadow={!simple}>
+            <sphereGeometry args={[0.128, seg, seg]} />
+            <meshStandardMaterial {...skinMat} />
           </mesh>
+          {/* Mandíbula */}
+          <mesh position={[0, -0.075, 0.03]}>
+            <boxGeometry args={[0.13, 0.07, 0.11]} />
+            <meshStandardMaterial {...skinMat} />
+          </mesh>
+          {/* Nariz */}
+          <mesh position={[0, -0.01, 0.125]} rotation={[Math.PI / 2, 0, 0]}>
+            <coneGeometry args={[0.02, 0.045, 8]} />
+            <meshStandardMaterial {...skinMat} />
+          </mesh>
+          {/* Ojos y cejas */}
+          {[-1, 1].map((sgn) => (
+            <group key={sgn}>
+              <mesh position={[sgn * 0.046, 0.015, 0.112]}>
+                <sphereGeometry args={[0.015, 8, 8]} />
+                <meshStandardMaterial color="#1a1208" roughness={0.3} />
+              </mesh>
+              <mesh position={[sgn * 0.046, 0.045, 0.115]} rotation={[0, 0, sgn * -0.15]}>
+                <boxGeometry args={[0.045, 0.012, 0.012]} />
+                <meshStandardMaterial color={p.hairColor} roughness={0.9} />
+              </mesh>
+              <mesh position={[sgn * 0.12, 0, 0]}>
+                <sphereGeometry args={[0.028, 8, 8]} />
+                <meshStandardMaterial {...skinMat} />
+              </mesh>
+            </group>
+          ))}
           {p.hairStyle === 1 && (
-            <mesh position={[0, 0.045, -0.015]} scale={[1.02, 0.72, 1.02]}>
-              <sphereGeometry args={[0.135, 16, 12]} />
+            <mesh position={[0, 0.05, -0.018]} scale={[1.03, 0.75, 1.03]}>
+              <sphereGeometry args={[0.133, seg, seg]} />
               <meshStandardMaterial color={p.hairColor} roughness={0.85} />
             </mesh>
           )}
           {p.hairStyle === 2 && (
-            <mesh position={[0, 0.14, 0]}>
-              <boxGeometry args={[0.07, 0.12, 0.24]} />
+            <mesh position={[0, 0.15, 0]}>
+              <boxGeometry args={[0.07, 0.13, 0.24]} />
               <meshStandardMaterial color={p.hairColor} roughness={0.85} />
             </mesh>
           )}
           {p.hairStyle === 3 && (
             <mesh position={[0, 0.02, -0.09]}>
-              <boxGeometry args={[0.24, 0.34, 0.08]} />
+              <boxGeometry args={[0.24, 0.36, 0.08]} />
               <meshStandardMaterial color={p.hairColor} roughness={0.85} />
             </mesh>
           )}
           {p.accessory === 'gorra' && (
-            <group position={[0, 0.09, 0]}>
+            <group position={[0, 0.095, 0]}>
               <mesh><cylinderGeometry args={[0.14, 0.15, 0.07, 14]} /><meshStandardMaterial color="#c8102e" roughness={0.7} /></mesh>
               <mesh position={[0, -0.02, 0.16]}><boxGeometry args={[0.16, 0.02, 0.12]} /><meshStandardMaterial color="#c8102e" roughness={0.7} /></mesh>
             </group>
           )}
           {p.accessory === 'gafas' && (
-            <mesh position={[0, 0.02, 0.115]}><boxGeometry args={[0.2, 0.045, 0.03]} /><meshStandardMaterial color="#111" roughness={0.2} metalness={0.6} /></mesh>
+            <mesh position={[0, 0.02, 0.118]}><boxGeometry args={[0.2, 0.045, 0.03]} /><meshStandardMaterial color="#111" roughness={0.2} metalness={0.6} /></mesh>
           )}
         </group>
         {p.accessory === 'cadena' && (
-          <mesh position={[0, 0.6, 0.1]} rotation={[0.5, 0, 0]}>
+          <mesh position={[0, 0.62, 0.1]} rotation={[0.5, 0, 0]}>
             <torusGeometry args={[0.11, 0.015, 8, 20]} />
             <meshStandardMaterial color="#d4af37" metalness={0.9} roughness={0.25} />
           </mesh>

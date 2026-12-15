@@ -15,7 +15,7 @@ function PressBar() {
   const ref = React.useRef<THREE.Group>(null!);
   useFrame(({ clock }) => {
     const ph = (Math.sin(clock.getElapsedTime() * 2.4) + 1) / 2;
-    if (ref.current) ref.current.position.y = 0.6 + 0.33 * Math.sin(0.9 + ph * 0.8) + 0.27 * Math.sin(2.46 - ph * 1.01);
+    if (ref.current) ref.current.position.y = 0.55 + 0.33 * Math.sin(0.9 + ph * 0.8) + 0.27 * Math.sin(2.46 - ph * 1.01);
   });
   return (
     <group ref={ref} position={[0, 1.16, -0.95]}>
@@ -186,7 +186,7 @@ export default function TrainPanel({ zoneFilter }: { zoneFilter?: string }) {
               <pointLight position={[-3, 2, 2]} intensity={10} color="#c8102e" />
               <group position={[0, -1.02, 0]}>
                 {selected.anim === 'press' ? (
-                  <group rotation={[0, Math.PI / 2 - 1.2, 0]} scale={[1.32, 1.32, 1.32]} position={[0, -0.1, 0]}>
+                  <group rotation={[0, Math.PI / 2 - 1.35, 0]} scale={[1.32, 1.32, 1.32]} position={[0, -0.1, 0]}>
                     <group rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.62, 0.73]}>
                       <Bodybuilder state={state} mode="exercise" anim={selected.anim} lying />
                     </group>
@@ -197,7 +197,7 @@ export default function TrainPanel({ zoneFilter }: { zoneFilter?: string }) {
                 )}
                 {/* Banco y rack para el press banca tumbado */}
                 {selected.anim === 'press' && (
-                  <group rotation={[0, Math.PI / 2 - 1.2, 0]} scale={[1.32, 1.32, 1.32]} position={[0, -0.1, 0]}>
+                  <group rotation={[0, Math.PI / 2 - 1.35, 0]} scale={[1.32, 1.32, 1.32]} position={[0, -0.1, 0]}>
                     <mesh position={[0, 0.45, -0.45]}><boxGeometry args={[0.42, 0.1, 1.7]} /><meshStandardMaterial color="#8a2432" roughness={0.7} /></mesh>
                     <mesh position={[0, 0.2, 0.05]}><boxGeometry args={[0.36, 0.4, 0.08]} /><meshStandardMaterial color="#9a9aa8" metalness={0.7} roughness={0.4} /></mesh>
                     <mesh position={[0, 0.2, -1.15]}><boxGeometry args={[0.36, 0.4, 0.08]} /><meshStandardMaterial color="#9a9aa8" metalness={0.7} roughness={0.4} /></mesh>

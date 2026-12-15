@@ -26,6 +26,7 @@ export default function Bodybuilder({ state, mode, anim = 'press', poseJoints, w
   const foreL = useRef<THREE.Group>(null!); const foreR = useRef<THREE.Group>(null!);
   const legL = useRef<THREE.Group>(null!); const legR = useRef<THREE.Group>(null!);
   const shinL = useRef<THREE.Group>(null!); const shinR = useRef<THREE.Group>(null!);
+  const shoeL = useRef<THREE.Group>(null!); const shoeR = useRef<THREE.Group>(null!);
   const head = useRef<THREE.Group>(null!);
 
   const M = state.muscles;
@@ -87,7 +88,12 @@ export default function Bodybuilder({ state, mode, anim = 'press', poseJoints, w
       }
     }
     set(torso.current, tx, ty, 0);
-    if (head.current) { head.current.rotation.x = lying ? -0.5 : 0; head.current.rotation.y = lying ? 0.55 : 0; }
+    if (head.current) { head.current.rotation.x = lying ? -0.5 : 0; head.current.rotation.y = lying ? 0.8 : 0; }
+    if (lying) {
+      const q = new THREE.Quaternion();
+      if (shoeL.current && shinL.current) { shinL.current.getWorldQuaternion(q); shoeL.current.quaternion.copy(q.invert()); }
+      if (shoeR.current && shinR.current) { shinR.current.getWorldQuaternion(q); shoeR.current.quaternion.copy(q.invert()); }
+    }
     const kk = lying ? 1 : 0.18;
     set(armL.current, ...aL, kk); set(armR.current, ...aR, kk);
     set(foreL.current, ...fL, kk); set(foreR.current, ...fR, kk);
@@ -153,7 +159,7 @@ export default function Bodybuilder({ state, mode, anim = 'press', poseJoints, w
                 <meshStandardMaterial {...skinMat} />
               </mesh>
               {/* Zapatilla */}
-              <group position={[0, -0.44, 0.03]} rotation={lying ? [-0.095, sgn * 0.576, sgn * 0.319] : [0, 0, 0]}>
+              <group ref={side === 'L' ? shoeL : shoeR} position={[0, -0.44, 0.03]}>
                 <mesh>
                   <boxGeometry args={[0.14, 0.09, 0.34]} />
                   <meshStandardMaterial color="#f2f2f8" roughness={0.45} />

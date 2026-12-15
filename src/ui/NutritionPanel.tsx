@@ -13,7 +13,7 @@ export default function NutritionPanel() {
     const meal = MEALS.find((m) => m.id === id)!;
     if (state.coins < meal.price) { toast('Monedas insuficientes'); return; }
     update((s) => { s.coins -= meal.price; eatMeal(s, meal); s.log.unshift(`${meal.name}: +${meal.protein}g proteína.`); });
-    toast(`${meal.name} consumida`);
+    toast(`Comida registrada: ${meal.name}`);
   };
   const useSupp = (id: string) => {
     if ((state.supplements[id] || 0) <= 0) { toast('Sin stock: compra en la Tienda'); return; }

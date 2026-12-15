@@ -38,14 +38,14 @@ export default function BodyPanel() {
     <div className="panel">
       <Card title="Tu físico">
         <div className="anim-preview tall">
-          <Canvas camera={{ position: [2.4, 1.5, 3.6], fov: 42 }} dpr={[1, 1.5]}>
+          <Canvas camera={{ position: [1.9, 0.25, 3.6], fov: 40 }} dpr={[1, 1.5]}>
             <color attach="background" args={['#0b0b10']} />
             <ambientLight intensity={0.8} />
             <directionalLight position={[3, 5, 4]} intensity={1.5} />
             <spotLight position={[0, 5, 3]} angle={0.5} intensity={80} color="#ffe9a8" />
             <pointLight position={[-3, 2, 2]} intensity={10} color="#c8102e" />
-            <Bodybuilder state={state} mode="pose" poseJoints={pose.joints} />
-            <mesh rotation={[-Math.PI / 2, 0, 0]}><circleGeometry args={[1.7, 24]} /><meshStandardMaterial color="#15151d" /></mesh>
+            <group position={[0, -0.95, 0]}><Bodybuilder state={state} mode="pose" poseJoints={pose.joints} /></group>
+            <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.95, 0]}><circleGeometry args={[1.7, 24]} /><meshStandardMaterial color="#15151d" /></mesh>
           </Canvas>
         </div>
         <div className="chips">

@@ -317,7 +317,7 @@ export function checkAchievements(s: GameState) {
   if (s.ownGym) unlockAchievement(s, 'a-gym');
   if (s.sponsors.length >= 1) unlockAchievement(s, 'a-sponsor');
   if (s.followers >= 10000) unlockAchievement(s, 'a-seguidores');
-  if (symmetry(s) > 90) unlockAchievement(s, 'a-simetria');
+  if (symmetry(s) > 90 && avgSize(s) >= 35) unlockAchievement(s, 'a-simetria');
   if (s.bodyFat < 8) unlockAchievement(s, 'a-condicion');
   if (avgSize(s) > 75) unlockAchievement(s, 'a-masa');
   if (s.bestStreak >= 7) unlockAchievement(s, 'a-racha7');

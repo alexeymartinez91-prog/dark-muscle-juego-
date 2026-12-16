@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useGame, exportSave, importSave } from '../game/store';
 import { Card } from './components';
 import Creator from './Creator';
+import { ShareButtons, SocialLinks } from './Launch';
 
 export default function ProfilePanel() {
   const { state, update, replace, reset, toast } = useGame();
@@ -57,6 +58,12 @@ export default function ProfilePanel() {
         <p>Instala DARK MUSCLE en tu móvil para jugar a pantalla completa y sin conexión.</p>
         <button className="btn btn-gold" onClick={install}>Instalar aplicación</button>
         <p className="hint">En iPhone: botón Compartir → «Añadir a pantalla de inicio». En Android: menú ⋮ → «Instalar aplicación».</p>
+      </Card>
+
+      <Card title="Comparte y sigue DARK MUSCLE">
+        <p className="hint">Reta a tus amigos a superarte y sigue el proyecto en Instagram. Para entrenar con ciencia, visita Exercise Intelligence.</p>
+        <ShareButtons />
+        <SocialLinks />
       </Card>
 
       <Card title="Guardado">

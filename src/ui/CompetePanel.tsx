@@ -6,6 +6,7 @@ import type { Competition } from '../game/types';
 import { availableCompetitions, runCompetition, physiqueScore, conditionScore, symmetry, avgSize } from '../game/engine';
 import Bodybuilder from '../three/Bodybuilder';
 import { Bar, Card, TimingBar, Modal } from './components';
+import { ShareButtons } from './Launch';
 
 const CAT_NAME = { classic: 'Classic Physique', mens: 'Men’s Physique', bodybuilding: 'Bodybuilding' } as const;
 const MANDATORY = ['doble-biceps', 'dorsal-frontal', 'pecho-lateral', 'doble-biceps-espalda', 'triceps-lateral', 'abdominales-pierna'];
@@ -134,6 +135,10 @@ export default function CompetePanel() {
               </div>
             ))}
           </div>
+          <p className="hint" style={{ textAlign: 'center' }}>Presume de resultado: reta a tus amigos a superarte.</p>
+          <ShareButtons compact text={result.place === 1
+            ? `🏆 ¡CAMPEÓN en DARK MUSCLE: BODYBUILDING SIMULATOR! He ganado ${active.name} con ${result.score} pts. ¿Puedes superarme? Juega gratis:`
+            : `🏋️ Puesto ${result.place} en ${active.name} (DARK MUSCLE: BODYBUILDING SIMULATOR) con ${result.score} pts. ¿Puedes superarme? Juega gratis:`} />
           <button className="btn btn-red btn-big" onClick={() => { setActive(null); setResult(null); }}>Volver al gimnasio</button>
         </Modal>
       )}

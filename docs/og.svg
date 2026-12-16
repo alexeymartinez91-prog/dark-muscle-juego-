@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#14141b"/>
+      <stop offset="1" stop-color="#070709"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.05" r="0.9">
+      <stop offset="0" stop-color="#c8102e" stop-opacity="0.55"/>
+      <stop offset="0.55" stop-color="#c8102e" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#c8102e" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e8c65a"/>
+      <stop offset="1" stop-color="#b8912a"/>
+    </linearGradient>
+    <linearGradient id="red" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e0244a"/>
+      <stop offset="1" stop-color="#8f0b21"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <!-- suelo del gimnasio -->
+  <rect x="0" y="520" width="1200" height="110" fill="#0d0d12"/>
+  <rect x="0" y="520" width="1200" height="4" fill="#c8102e"/>
+  <!-- barra con discos -->
+  <g>
+    <rect x="300" y="404" width="600" height="16" rx="8" fill="#3a3a46"/>
+    <rect x="300" y="404" width="600" height="6" rx="3" fill="#5a5a6a"/>
+    <rect x="352" y="348" width="26" height="128" rx="8" fill="url(#red)"/>
+    <rect x="384" y="362" width="20" height="100" rx="7" fill="#2a2a35"/>
+    <rect x="822" y="348" width="26" height="128" rx="8" fill="url(#red)"/>
+    <rect x="796" y="362" width="20" height="100" rx="7" fill="#2a2a35"/>
+    <rect x="330" y="396" width="18" height="32" rx="4" fill="url(#gold)"/>
+    <rect x="852" y="396" width="18" height="32" rx="4" fill="url(#gold)"/>
+  </g>
+  <!-- logo DM -->
+  <g transform="translate(552,64)">
+    <rect width="96" height="96" rx="20" fill="#0a0a0c" stroke="#2a2a35" stroke-width="2"/>
+    <path d="M28 20h13v56H28zM55 20h13v56H55zM28 20h40v11H28zM28 65h40v11H28z" fill="#c8102e"/>
+    <circle cx="48" cy="48" r="5" fill="#d4af37"/>
+  </g>
+  <text x="600" y="248" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="96" font-weight="900" letter-spacing="6" fill="#f5f5f7">DARK MUSCLE</text>
+  <text x="600" y="300" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" letter-spacing="12" fill="url(#gold)">BODYBUILDING SIMULATOR</text>
+  <text x="600" y="344" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" letter-spacing="6" fill="#a8a8b5">BUILD YOUR LEGACY</text>
+  <text x="600" y="572" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" letter-spacing="2" fill="#f5f5f7">JUEGO 3D GRATIS EN TU MÓVIL · @alexeymbonafau</text>
+</svg>

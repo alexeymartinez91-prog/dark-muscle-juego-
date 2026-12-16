@@ -4,16 +4,83 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
     <meta name="theme-color" content="#0a0a0c" />
-    <meta name="description" content="DARK MUSCLE: BODYBUILDING SIMULATOR — Construye tu leyenda. Simulador 3D de culturismo: entrena, come, compite y conviértete en leyenda." />
+    <title>DARK MUSCLE: Bodybuilding Simulator — Juego 3D de culturismo gratis</title>
+    <meta name="description" content="Juego 3D de culturismo gratis en tu móvil: crea tu culturista, entrena en un gimnasio 3D, come, duerme, compite y conviértete en leyenda. Sin registro y sin descargar nada." />
+    <meta name="keywords" content="juego de culturismo, simulador de culturismo, bodybuilding simulator, juego 3D gimnasio, DARK MUSCLE, juego gratis móvil" />
+    <meta name="author" content="Alexey Martínez · DARK MUSCLE (@alexeymbonafau)" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://alexeymartinez91-prog.github.io/dark-muscle-juego-/" />
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="DARK MUSCLE" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:title" content="DARK MUSCLE: BODYBUILDING SIMULATOR — BUILD YOUR LEGACY" />
+    <meta property="og:description" content="De principiante a Leyenda: entrena, come, duerme y compite en un gimnasio 3D. Juego gratis en el móvil, sin registro. ¿Me superas?" />
+    <meta property="og:url" content="https://alexeymartinez91-prog.github.io/dark-muscle-juego-/" />
+    <meta property="og:image" content="https://alexeymartinez91-prog.github.io/dark-muscle-juego-/og.svg" />
+    <meta property="og:image:type" content="image/svg+xml" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="DARK MUSCLE: BODYBUILDING SIMULATOR — BUILD YOUR LEGACY. Juego 3D de culturismo gratis." />
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="DARK MUSCLE: BODYBUILDING SIMULATOR — BUILD YOUR LEGACY" />
+    <meta name="twitter:description" content="De principiante a Leyenda: entrena, come, duerme y compite en un gimnasio 3D. Gratis en el móvil, sin registro. ¿Me superas?" />
+    <meta name="twitter:image" content="https://alexeymartinez91-prog.github.io/dark-muscle-juego-/og.svg" />
+    <meta name="twitter:image:alt" content="DARK MUSCLE: BODYBUILDING SIMULATOR — BUILD YOUR LEGACY" />
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="icon" href="./icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="./icon.svg" />
+    <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="DARK MUSCLE" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <title>DARK MUSCLE: BODYBUILDING SIMULATOR</title>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "VideoGame",
+      "name": "DARK MUSCLE: BODYBUILDING SIMULATOR",
+      "alternateName": "DARK MUSCLE Bodybuilding Simulator",
+      "description": "Simulador 3D de culturismo gratuito en el navegador: crea tu culturista, explora un gimnasio 3D, entrena con 44 ejercicios, gestiona nutrición y sueño, compite en 12 torneos y conviértete en leyenda.",
+      "url": "https://alexeymartinez91-prog.github.io/dark-muscle-juego-/",
+      "inLanguage": "es",
+      "genre": ["Simulation", "Sports"],
+      "gamePlatform": ["Web browser", "Mobile web"],
+      "applicationCategory": "Game",
+      "operatingSystem": "Any (web)",
+      "author": { "@type": "Person", "name": "Alexey Martínez", "sameAs": "https://www.instagram.com/alexeymbonafau/" },
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
+    }
+    </script>
+    <style>
+      html,body{margin:0;background:#0a0a0c;color:#f2f2f5;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+      .dm-splash{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:radial-gradient(ellipse at 50% -10%,rgba(200,16,46,.4),transparent 60%),#0a0a0c}
+      .dm-splash h1{font-size:clamp(36px,10vw,64px);margin:0;letter-spacing:3px;font-weight:900}
+      .dm-splash .sub{letter-spacing:6px;color:#d4af37;font-weight:700;margin:6px 0 2px}
+      .dm-splash .motto{color:#a8a8b5;letter-spacing:3px;font-size:12px;margin:0 0 26px}
+      .dm-bar{width:min(320px,80vw);height:10px;background:#23232d;border:1px solid #2a2a35;border-radius:99px;overflow:hidden}
+      .dm-bar i{display:block;height:100%;width:40%;border-radius:99px;background:linear-gradient(90deg,#8f0b21,#c8102e,#d4af37);animation:dmload 1.2s ease-in-out infinite alternate}
+      @keyframes dmload{from{transform:translateX(-30%)}to{transform:translateX(190%)}}
+      .dm-splash .load{color:#a8a8b5;font-size:14px;margin:14px 0 4px}
+      .dm-splash .free{color:#d4af37;font-size:13px;font-weight:700;letter-spacing:1px;margin:0}
+      .dm-splash p.desc{max-width:520px;color:#a8a8b5;font-size:14px;line-height:1.5;margin:18px 0 0}
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div class="dm-splash" role="status" aria-label="Cargando DARK MUSCLE: BODYBUILDING SIMULATOR">
+        <h1>DARK MUSCLE</h1>
+        <p class="sub">BODYBUILDING SIMULATOR</p>
+        <p class="motto">BUILD YOUR LEGACY</p>
+        <div class="dm-bar" aria-hidden="true"><i></i></div>
+        <p class="load">Cargando tu gimnasio 3D…</p>
+        <p class="free">GRATIS · SIN REGISTRO · SE GUARDA EN TU MÓVIL</p>
+        <p class="desc">Juego 3D de culturismo: crea tu culturista, entrena en un gimnasio 3D explorable, come, duerme, compite en 12 torneos y conviértete en leyenda.</p>
+      </div>
+    </div>
+    <noscript>
+      <p style="text-align:center;padding:16px">DARK MUSCLE: BODYBUILDING SIMULATOR necesita JavaScript para funcionar. Actívalo en tu navegador y recarga la página para jugar gratis.</p>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
     <script>
       if ('serviceWorker' in navigator) {

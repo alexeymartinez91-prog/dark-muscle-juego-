@@ -14,6 +14,7 @@ import CommunityPanel from './ui/CommunityPanel';
 import ProfilePanel from './ui/ProfilePanel';
 import Creator from './ui/Creator';
 import { fmt } from './ui/components';
+import { ShareButtons, InstallButton, SocialLinks } from './ui/Launch';
 
 const NAV: { id: Screen; label: string; icon: string }[] = [
   { id: 'mundo', label: 'Mundo', icon: '🌍' },
@@ -37,20 +38,50 @@ export default function App() {
   const go = (s: Screen, zf?: string) => { setScreen(s); if (zf) setZoneFilter(zf); window.scrollTo(0, 0); };
 
   if (!state.created) {
+    const start = () => replace(newGame(draftProfile));
+    const toCreator = () => document.getElementById('creator')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     return (
       <div className="app">
         <header className="hero">
           <h1>DARK MUSCLE</h1>
           <p className="hero-sub">BODYBUILDING SIMULATOR</p>
           <p className="hero-motto">BUILD YOUR LEGACY</p>
+          <p className="hero-hook">De principiante a Leyenda: entrena, come, duerme y compite en un gimnasio 3D. Tu cuerpo cambia con cada decisión.</p>
+          <div className="hero-ctas">
+            <button className="btn btn-red btn-play" onClick={start}>▶ JUGAR AHORA — GRATIS</button>
+            <button className="btn btn-ghost" onClick={toCreator}>Personalizar mi culturista ↓</button>
+          </div>
+          <div className="feat-row" aria-label="Qué incluye el juego">
+            <span className="feat">🌍 Gimnasio 3D explorable</span>
+            <span className="feat">🏋️ 44 ejercicios</span>
+            <span className="feat">🏆 12 torneos</span>
+            <span className="feat">💾 Sin registro · se guarda en tu móvil</span>
+          </div>
+          <ShareButtons />
+          <SocialLinks />
         </header>
         <main className="panel">
-          <section className="card">
+          <section className="card" id="creator">
             <h3>Crea tu culturista</h3>
             <p className="hint">Empiezas como principiante en un gimnasio de barrio. Entrena, come, duerme, compite y conviértete en leyenda. Tu cuerpo cambiará con cada decisión.</p>
             <Creator profile={draftProfile} onChange={setDraftProfile} />
-            <button className="btn btn-red btn-big" onClick={() => replace(newGame(draftProfile))}>Empezar mi carrera</button>
+            <button className="btn btn-red btn-big" onClick={start}>▶ JUGAR — Empezar mi carrera</button>
           </section>
+          <section className="card">
+            <h3>Cómo se juega</h3>
+            <p><strong>1.</strong> Explora el gimnasio 3D con el joystick y entra en cada zona.</p>
+            <p><strong>2.</strong> Entrena: elige ejercicio, carga, series y técnica. Clava el timing para técnica perfecta.</p>
+            <p><strong>3.</strong> Come proteína y duerme: el músculo crece durante la noche.</p>
+            <p><strong>4.</strong> Practica posing, aplica peak week y compite en las tres categorías.</p>
+            <p><strong>5.</strong> Gana reputación, firma patrocinios, compra tu gimnasio y llega a Leyenda.</p>
+            <InstallButton />
+          </section>
+          <section className="card">
+            <h3>Reta a tus amigos</h3>
+            <p className="hint">Comparte el juego y comparad vuestros físicos con códigos desde la pestaña Comunidad. ¿Quién llega antes a Leyenda?</p>
+            <ShareButtons />
+          </section>
+          <p className="legal-foot">Juego de simulación con fines de entretenimiento. La nutrición y el entrenamiento mostrados son orientativos y no sustituyen el consejo de profesionales sanitarios o deportivos. Solo se representan suplementos legales y prácticas deportivas seguras. · DARK MUSCLE de Alexey (@alexeymbonafau)</p>
         </main>
       </div>
     );

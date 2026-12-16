@@ -129,7 +129,7 @@ p { line-height: 1.45; }
 .joystick { position: absolute; left: 18px; bottom: 86px; width: 118px; height: 118px; border-radius: 50%; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.18); display: flex; align-items: center; justify-content: center; touch-action: none; }
 .joystick-knob { width: 52px; height: 52px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #e0244a, var(--red2)); border: 1px solid rgba(255,255,255,.3); }
 .interact-btn { position: absolute; right: 16px; bottom: 168px; padding: 14px 18px; font-size: 15px; box-shadow: 0 8px 24px rgba(200,16,46,.45); }
-.world-quick { position: absolute; right: 10px; top: 172px; display: flex; flex-direction: column; gap: 6px; align-items: flex-end; }
+.world-quick { position: absolute; right: 10px; top: 66px; display: flex; flex-direction: column; gap: 6px; align-items: flex-end; }
 .world-quick .btn, .interact-btn { white-space: nowrap; }
 .world-quick .btn { background: rgba(10,10,12,.8); }
 
@@ -146,3 +146,43 @@ p { line-height: 1.45; }
 
 details { margin-top: 10px; }
 summary { cursor: pointer; color: var(--gold); font-weight: 600; padding: 6px 0; }
+
+/* Lanzamiento: gancho, compartir y enlaces */
+.hero-hook { max-width: 560px; margin: 14px auto 4px; color: var(--text); font-size: 16px; line-height: 1.5; }
+.hero-ctas { display: flex; flex-direction: column; gap: 8px; align-items: center; margin: 16px auto 6px; max-width: 420px; }
+.btn-play { width: 100%; padding: 16px 18px; font-size: 18px; letter-spacing: .5px; box-shadow: 0 10px 28px rgba(200,16,46,.45); }
+.feat-row { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 12px auto 4px; max-width: 640px; }
+.feat { background: rgba(255,255,255,.05); border: 1px solid var(--line); border-radius: 99px; padding: 6px 11px; font-size: 12.5px; color: var(--text); }
+.share-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; align-items: center; margin: 10px 0; }
+.share-row .btn { text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+.btn-wa { background: #1faa55; border-color: #25d366; color: #fff; }
+.btn-ig { background: linear-gradient(45deg, #833ab4, #fd1d1d, #fcb045); border-color: #fd1d1d; color: #fff; }
+.legal-foot { color: var(--muted); font-size: 12px; line-height: 1.5; text-align: center; padding: 4px 8px 10px; }
+#creator { scroll-margin-top: 12px; }
+
+/* Móvil: textos y controles sin cortes ni solapes */
+.hud-brand span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 58vw; }
+.zone-banner span { display: block; }
+.nav-btn { min-width: 62px; }
+@media (max-width: 560px) {
+  .hero { padding-top: 24px; }
+  .hero-hook { font-size: 15px; }
+  .world { height: calc(100dvh - 198px); }
+  .joystick { width: 128px; height: 128px; left: 14px; bottom: 92px; }
+  .joystick-knob { width: 56px; height: 56px; }
+  .interact-btn { bottom: 182px; right: 12px; font-size: 14px; padding: 13px 15px; max-width: 56vw; white-space: normal; text-align: center; }
+  .zone-banner { max-width: 62%; padding: 7px 10px; }
+  .zone-banner span { font-size: 11.5px; }
+  .world-quick { top: 64px; }
+  .share-row .btn { flex: 1 1 auto; }
+}
+@media (max-height: 560px) {
+  .world { min-height: 360px; }
+  .interact-btn { bottom: 148px; }
+  .joystick { bottom: 84px; }
+}
+@media (pointer: coarse) {
+  .chip { min-height: 42px; }
+  .btn-small { min-height: 40px; }
+  .swatch { width: 42px; height: 42px; }
+}

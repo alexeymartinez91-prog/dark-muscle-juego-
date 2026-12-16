@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useGame } from '../game/store';
 import { leaderboard, exportProfileCode, importProfileCode, physiqueScore, clamp, addXp } from '../game/engine';
 import { Bar, Card } from './components';
+import { GAME_URL } from './Launch';
 
 export default function CommunityPanel() {
   const { state, update, toast } = useGame();
@@ -20,6 +21,17 @@ export default function CommunityPanel() {
   };
   const copy = async () => {
     try { await navigator.clipboard.writeText(myCode); setCopied(true); toast('Código copiado'); }
+    catch { toast('Copia el código manualmente'); }
+  };
+  const challengeText = `💪 Te reto en DARK MUSCLE: BODYBUILDING SIMULATOR. Mi físico vale ${physiqueScore(state)} pts. Juega gratis, importa mi código en Comunidad y supérame: ${GAME_URL}\nMi código: ${myCode}`;
+  const challengeWa = `https://wa.me/?text=${encodeURIComponent(challengeText)}`;
+  const challengeShare = async () => {
+    const nav = navigator as any;
+    if (nav.share) {
+      try { await nav.share({ title: 'DARK MUSCLE: BODYBUILDING SIMULATOR', text: challengeText, url: GAME_URL }); return; }
+      catch { /* cancelado: se ofrece copiar */ }
+    }
+    try { await navigator.clipboard.writeText(challengeText); toast('Reto copiado: pégalo donde quieras'); }
     catch { toast('Copia el código manualmente'); }
   };
   const contribute = () => {
@@ -48,7 +60,11 @@ export default function CommunityPanel() {
       <Card title="Comparar físicos con amigos">
         <p className="hint">Comparte tu código de físico: quien lo importe verá tu puntuación en su clasificación. Sin servidores: el código viaja contigo.</p>
         <textarea className="input code" readOnly value={myCode} rows={3} />
-        <button className="btn btn-gold" onClick={copy}>{copied ? 'Copiado ✓' : 'Copiar mi código'}</button>
+        <div className="share-row">
+          <button className="btn btn-gold" onClick={copy}>{copied ? 'Copiado ✓' : 'Copiar mi código'}</button>
+          <a className="btn btn-wa" href={challengeWa} target="_blank" rel="noopener noreferrer">Retar por WhatsApp</a>
+          <button className="btn btn-red" onClick={challengeShare}>↗ Compartir reto</button>
+        </div>
         <textarea className="input code" placeholder="Pega aquí el código de un amigo…" value={code} onChange={(e) => setCode(e.target.value)} rows={3} />
         <button className="btn btn-red" onClick={doImport}>Importar perfil</button>
         {state.importedProfiles.length > 0 && (
